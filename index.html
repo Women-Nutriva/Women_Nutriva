@@ -2,942 +2,897 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Women Nutriva | Women's Nutrition & Wellness</title>
-
-    <meta name="description" content="Women Nutriva offers personalised nutrition guidance and diet planning for women navigating PCOD and PCOS.">
-
-    <meta name="theme-color" content="#fff5f8">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --pink: #bd286d;
-            --dark-pink: #791447;
-            --light-pink: #fff0f5;
-            --gold: #c49a48;
-            --cream: #fffaf7;
-            --text: #45333d;
-            --muted: #806f78;
-            --white: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--cream);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1150px;
-            margin: auto;
-        }
-
-        /* NAVIGATION */
-
-        header {
-            background: rgba(255,255,255,0.96);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 3px 20px rgba(100,30,60,0.06);
-        }
-
-        nav {
-            min-height: 85px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand img {
-            width: 65px;
-            height: 65px;
-            object-fit: contain;
-        }
-
-        .brand-name {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark-pink);
-            font-size: 23px;
-            font-weight: 700;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--pink);
-        }
-
-        .nav-cta {
-            background: var(--pink);
-            color: white !important;
-            padding: 11px 20px;
-            border-radius: 30px;
-        }
-
-        .menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 27px;
-            color: var(--dark-pink);
-            cursor: pointer;
-        }
-
-        /* HERO */
-
-        .hero {
-            background:
-                radial-gradient(circle at 85% 20%, #ffe0eb 0, transparent 35%),
-                linear-gradient(135deg, #fff5f8, #fffaf4);
-            padding: 100px 0 90px;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 850px;
-            text-align: center;
-            margin: auto;
-        }
-
-        .eyebrow {
-            color: var(--pink);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(40px, 6vw, 68px);
-            line-height: 1.18;
-            color: var(--dark-pink);
-            margin-bottom: 25px;
-        }
-
-        .hero h1 span {
-            color: var(--pink);
-        }
-
-        .hero p {
-            max-width: 680px;
-            margin: auto;
-            color: var(--muted);
-            font-size: 17px;
-        }
-
-        .buttons {
-            margin-top: 35px;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 27px;
-            border-radius: 35px;
-            font-weight: 700;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .btn-primary {
-            background: var(--pink);
-            color: white;
-            box-shadow: 0 8px 22px rgba(189,40,109,0.18);
-        }
-
-        .btn-primary:hover {
-            background: var(--dark-pink);
-            transform: translateY(-3px);
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--gold);
-            color: var(--dark-pink);
-            background: white;
-        }
-
-        .btn-secondary:hover {
-            background: var(--light-pink);
-        }
-
-        .hero-note {
-            margin-top: 45px;
-            color: var(--gold);
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        /* INTRO STRIP */
-
-        .intro-strip {
-            padding: 45px 0;
-            background: white;
-            text-align: center;
-        }
-
-        .intro-strip p {
-            font-family: 'Playfair Display', serif;
-            font-size: 23px;
-            color: var(--dark-pink);
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 85px 0;
-        }
-
-        .section-heading {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 45px;
-        }
-
-        .section-heading h2 {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark-pink);
-            font-size: clamp(32px, 4vw, 43px);
-            line-height: 1.25;
-            margin-bottom: 16px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        /* ABOUT */
-
-        .about {
-            background: var(--cream);
-        }
-
-        .about-content {
-            max-width: 850px;
-            text-align: center;
-            margin: auto;
-        }
-
-        .about-content p {
-            color: var(--muted);
-            font-size: 16px;
-            margin-bottom: 17px;
-        }
-
-        .gold-line {
-            height: 2px;
-            width: 65px;
-            background: var(--gold);
-            margin: 22px auto;
-        }
-
-        /* SUPPORT CARDS */
-
-        .support {
-            background: #fff3f7;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .card {
-            background: white;
-            border: 1px solid #f5dce6;
-            border-radius: 20px;
-            padding: 35px;
-            transition: 0.3s;
-            box-shadow: 0 8px 25px rgba(90,30,55,0.04);
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 15px 35px rgba(90,30,55,0.09);
-        }
-
-        .card-icon {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 25px;
-            color: var(--dark-pink);
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* APPROACH */
-
-        .approach {
-            background: white;
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .step {
-            padding: 30px 24px;
-            text-align: center;
-            background: var(--cream);
-            border-radius: 18px;
-            border-bottom: 3px solid var(--gold);
-        }
-
-        .step-number {
-            width: 48px;
-            height: 48px;
-            background: var(--light-pink);
-            color: var(--pink);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            font-weight: 700;
-            margin: 0 auto 20px;
-        }
-
-        .step h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--dark-pink);
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .step p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* CTA */
-
-        .cta-section {
-            background: linear-gradient(135deg, #7b1749, #bd286d);
-            text-align: center;
-            color: white;
-        }
-
-        .cta-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(32px, 5vw, 46px);
-            margin-bottom: 18px;
-        }
-
-        .cta-section p {
-            max-width: 650px;
-            margin: auto;
-            color: #ffe8f1;
-            font-size: 15px;
-        }
-
-        .cta-section .btn {
-            margin-top: 30px;
-            background: white;
-            color: var(--dark-pink);
-        }
-
-        .cta-section .btn:hover {
-            background: #fff0f5;
-            transform: translateY(-3px);
-        }
-
-        /* CONTACT */
-
-        .contact {
-            text-align: center;
-            background: var(--cream);
-        }
-
-        .contact-box {
-            max-width: 700px;
-            margin: auto;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            margin-bottom: 20px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #40152d;
-            color: white;
-            padding: 45px 0 25px;
-            text-align: center;
-        }
-
-        .footer-logo {
-            width: 75px;
-            height: 75px;
-            object-fit: contain;
-            background: white;
-            border-radius: 50%;
-            padding: 3px;
-            margin-bottom: 12px;
-        }
-
-        footer h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 25px;
-            color: #ffd9e8;
-        }
-
-        footer p {
-            color: #e9cbd9;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .footer-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #f5d28b;
-            font-weight: 600;
-        }
-
-        .copyright {
-            border-top: 1px solid rgba(255,255,255,0.15);
-            margin-top: 30px;
-            padding-top: 20px;
-            font-size: 12px;
-            color: #d8b7c8;
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 768px) {
-
-            nav {
-                min-height: 75px;
-            }
-
-            .brand img {
-                width: 55px;
-                height: 55px;
-            }
-
-            .brand-name {
-                font-size: 20px;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 75px;
-                left: 0;
-                width: 100%;
-                background: white;
-                flex-direction: column;
-                padding: 25px;
-                gap: 20px;
-                box-shadow: 0 10px 15px rgba(0,0,0,0.07);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .hero {
-                padding: 75px 0 65px;
-            }
-
-            .hero p {
-                font-size: 15px;
-            }
-
-            section {
-                padding: 65px 0;
-            }
-
-            .cards,
-            .steps {
-                grid-template-columns: 1fr;
-            }
-
-            .card {
-                padding: 28px;
-            }
-
-            .intro-strip p {
-                font-size: 19px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .brand-name {
-                font-size: 18px;
-            }
-
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .btn {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Women Nutriva | Women's Nutrition & Wellness</title>
+
+<meta name="description" content="Women Nutriva - Personalised nutrition guidance and wellness support for women navigating PCOD and PCOS.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #bd286d;
+    --dark-pink: #791447;
+    --light-pink: #fff0f5;
+    --gold: #c49a48;
+    --cream: #fffaf7;
+    --text: #45333d;
+    --muted: #806f78;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(255,255,255,0.97);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px rgba(100,30,60,0.06);
+}
+
+nav {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    display: block;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-cta {
+    background: var(--pink);
+    color: white !important;
+    padding: 11px 20px;
+    border-radius: 30px;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 27px;
+    color: var(--dark-pink);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background:
+        radial-gradient(circle at 85% 20%, #ffe0eb 0, transparent 35%),
+        linear-gradient(135deg, #fff5f8, #fffaf4);
+    padding: 100px 0 90px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 850px;
+    text-align: center;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.18;
+    color: var(--dark-pink);
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.buttons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    border-radius: 35px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 8px 22px rgba(189,40,109,0.18);
+}
+
+.btn-primary:hover {
+    background: var(--dark-pink);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--gold);
+    color: var(--dark-pink);
+    background: white;
+}
+
+.btn-secondary:hover {
+    background: var(--light-pink);
+}
+
+.hero-note {
+    margin-top: 45px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* INTRO */
+
+.intro-strip {
+    padding: 45px 0;
+    background: white;
+    text-align: center;
+}
+
+.intro-strip p {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--dark-pink);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(32px, 4vw, 43px);
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.gold-line {
+    height: 2px;
+    width: 65px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--cream);
+}
+
+.about-content {
+    max-width: 850px;
+    text-align: center;
+    margin: auto;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 17px;
+}
+
+/* SUPPORT */
+
+.support {
+    background: #fff3f7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #f5dce6;
+    border-radius: 20px;
+    padding: 35px;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(90,30,55,0.04);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(90,30,55,0.09);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* APPROACH */
+
+.approach {
+    background: white;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    padding: 30px 24px;
+    text-align: center;
+    background: var(--cream);
+    border-radius: 18px;
+    border-bottom: 3px solid var(--gold);
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--light-pink);
+    color: var(--pink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+}
+
+.step h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta-section {
+    background: linear-gradient(135deg, #7b1749, #bd286d);
+    text-align: center;
+    color: white;
+}
+
+.cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 46px);
+    margin-bottom: 18px;
+}
+
+.cta-section p {
+    max-width: 650px;
+    margin: auto;
+    color: #ffe8f1;
+    font-size: 15px;
+}
+
+.cta-section .btn {
+    margin-top: 30px;
+    background: white;
+    color: var(--dark-pink);
+}
+
+.cta-section .btn:hover {
+    background: #fff0f5;
+    transform: translateY(-3px);
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background: var(--cream);
+}
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #40152d;
+    color: white;
+    padding: 45px 0 25px;
+    text-align: center;
+}
+
+.footer-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 3px;
+    margin-bottom: 12px;
+}
+
+footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: #ffd9e8;
+}
+
+footer p {
+    color: #e9cbd9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.footer-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #f5d28b;
+    font-weight: 600;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #d8b7c8;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav {
+        min-height: 75px;
+    }
+
+    .brand img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.07);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 75px 0 65px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .cards,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 28px;
+    }
+
+    .intro-strip p {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<!-- HEADER -->
 
-    <header>
-        <div class="container">
-            <nav>
+<header>
+    <div class="container">
+        <nav>
 
-                <a href="#home" class="brand">
-                    <img src="women-nutriva-logo.jpeg"
-                         alt="Women Nutriva Logo">
-                    <span class="brand-name">Women Nutriva</span>
-                </a>
+            <a href="#home" class="brand">
 
-                <button class="menu-btn"
-                        id="menuBtn"
-                        aria-label="Open navigation"
-                        aria-expanded="false">
-                    ☰
-                </button>
+                <!-- CORRECTED LOGO FILENAME -->
+                <img src="women_Nutriva_Image.jpeg"
+                     alt="Women Nutriva Logo">
 
-                <div class="nav-links" id="navLinks">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#support">Support</a>
-                    <a href="#approach">Our Approach</a>
-                    <a href="#contact" class="nav-cta">Contact Us</a>
-                </div>
-
-            </nav>
-        </div>
-    </header>
-
-
-    <!-- HERO SECTION -->
-
-    <main>
-
-    <section class="hero" id="home">
-
-        <div class="container">
-            <div class="hero-content">
-
-                <div class="eyebrow">
-                    A supportive space for women's wellness
-                </div>
-
-                <h1>
-                    Your Health Journey
-                    Deserves <span>Care & Understanding.</span>
-                </h1>
-
-                <p>
-                    Personalised nutrition guidance and diet plans
-                    for women navigating PCOD and PCOS — with
-                    practical lifestyle support shaped around
-                    individual needs.
-                </p>
-
-                <div class="buttons">
-                    <a href="https://ig.me/m/the.nutrihealth"
-                       target="_blank"
-                       rel="noopener"
-                       class="btn btn-primary">
-                        Book a Consultation →
-                    </a>
-
-                    <a href="#about"
-                       class="btn btn-secondary">
-                        Discover Our Story
-                    </a>
-                </div>
-
-                <div class="hero-note">
-                    ✦ Every woman deserves individual care ✦
-                </div>
-
-            </div>
-        </div>
-
-    </section>
-
-
-    <!-- INTRO -->
-
-    <div class="intro-strip">
-        <div class="container">
-            <p>
-                Small steps. Supportive guidance.
-                A more informed approach to your wellness journey.
-            </p>
-        </div>
-    </div>
-
-
-    <!-- ABOUT -->
-
-    <section class="about" id="about">
-
-        <div class="container">
-
-            <div class="section-heading">
-
-                <div class="eyebrow">Welcome to Women Nutriva</div>
-
-                <h2>
-                    Nutrition Guidance That Starts With You.
-                </h2>
-
-                <div class="gold-line"></div>
-
-            </div>
-
-            <div class="about-content">
-
-                <p>
-                    We believe nutrition support should be personal,
-                    practical and respectful of each woman's needs.
-                    Women Nutriva focuses on PCOD and PCOS, offering
-                    personalised nutrition guidance and diet plans
-                    to support healthier everyday habits.
-                </p>
-
-                <p>
-                    Our aim is to help you feel informed and supported
-                    as you work towards your individual wellness goals.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- SUPPORT -->
-
-    <section class="support" id="support">
-
-        <div class="container">
-
-            <div class="section-heading">
-
-                <div class="eyebrow">Our Areas of Focus</div>
-
-                <h2>PCOD & PCOS Nutrition Support</h2>
-
-                <p>
-                    Nutrition and lifestyle guidance designed around
-                    your goals, preferences and individual needs.
-                </p>
-
-            </div>
-
-            <div class="cards">
-
-                <div class="card">
-
-                    <div class="card-icon">🌸</div>
-
-                    <h3>PCOD Nutrition Support</h3>
-
-                    <p>
-                        Personalised nutrition guidance and practical
-                        food habits to support your wellbeing while
-                        navigating PCOD.
-                    </p>
-
-                </div>
-
-
-                <div class="card">
-
-                    <div class="card-icon">🌿</div>
-
-                    <h3>PCOS Nutrition Support</h3>
-
-                    <p>
-                        Individualised diet planning and lifestyle
-                        guidance to help you build sustainable habits
-                        while managing PCOS.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- APPROACH -->
-
-    <section class="approach" id="approach">
-
-        <div class="container">
-
-            <div class="section-heading">
-
-                <div class="eyebrow">A Thoughtful Approach</div>
-
-                <h2>How We Support Your Journey</h2>
-
-                <p>
-                    Support that considers you as an individual —
-                    not a one-size-fits-all plan.
-                </p>
-
-            </div>
-
-
-            <div class="steps">
-
-                <div class="step">
-
-                    <div class="step-number">1</div>
-
-                    <h3>Understand Your Needs</h3>
-
-                    <p>
-                        Start a conversation and share your goals,
-                        preferences and questions with us.
-                    </p>
-
-                </div>
-
-
-                <div class="step">
-
-                    <div class="step-number">2</div>
-
-                    <h3>Personalised Guidance</h3>
-
-                    <p>
-                        Discuss nutrition guidance and a diet plan
-                        suited to your individual needs.
-                    </p>
-
-                </div>
-
-
-                <div class="step">
-
-                    <div class="step-number">3</div>
-
-                    <h3>Build Everyday Habits</h3>
-
-                    <p>
-                        Work towards practical, sustainable nutrition
-                        and lifestyle habits over time.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CALL TO ACTION -->
-
-    <section class="cta-section">
-
-        <div class="container">
-
-            <div class="eyebrow" style="color:#f5d28b;">
-                Personalised Support
-            </div>
-
-            <h2>Your Goals Matter.<br>Your Needs Come First.</h2>
-
-            <p>
-                Whether you are looking for nutrition guidance,
-                a personalised diet plan or a place to begin
-                asking questions about PCOD or PCOS, reach out
-                to start a conversation.
-            </p>
-
-            <a href="https://ig.me/m/the.nutrihealth"
-               target="_blank"
-               rel="noopener"
-               class="btn">
-                Connect With Us on Instagram →
+                <span class="brand-name">Women Nutriva</span>
             </a>
 
-        </div>
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Open navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
 
-    </section>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#support">Support</a>
+                <a href="#approach">Our Approach</a>
+                <a href="#contact" class="nav-cta">Contact Us</a>
+            </div>
 
+        </nav>
+    </div>
+</header>
 
-    <!-- CONTACT -->
+<main>
 
-    <section class="contact" id="contact">
+<!-- HOME -->
 
-        <div class="container">
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
 
-            <div class="contact-box">
+            <div class="eyebrow">
+                A Supportive Space for Women's Wellness
+            </div>
 
-                <div class="eyebrow">Let's Connect</div>
+            <h1>
+                Your Health Journey Deserves
+                <span>Care & Understanding.</span>
+            </h1>
 
-                <h2 style="font-family:'Playfair Display',serif;
-                           font-size:38px;
-                           color:#791447;
-                           margin-bottom:18px;">
-                    Ready to Take Your Next Step?
-                </h2>
+            <p>
+                Personalised nutrition guidance and diet plans
+                for women navigating PCOD and PCOS — with
+                practical lifestyle support shaped around
+                individual needs.
+            </p>
 
-                <p>
-                    For consultation enquiries, personalised nutrition
-                    guidance and diet plan information, send us
-                    a direct message on Instagram.
-                </p>
-
-                <a href="https://www.instagram.com/the.nutrihealth/"
+            <div class="buttons">
+                <a href="https://ig.me/m/the.nutrihealth"
                    target="_blank"
                    rel="noopener"
                    class="btn btn-primary">
-                    @the.nutrihealth →
+                    Book a Consultation →
                 </a>
 
+                <a href="#about" class="btn btn-secondary">
+                    Discover Our Story
+                </a>
+            </div>
+
+            <div class="hero-note">
+                ✦ Every woman deserves individual care ✦
             </div>
 
         </div>
+    </div>
+</section>
 
-    </section>
+<!-- INTRO -->
 
-    </main>
+<div class="intro-strip">
+    <div class="container">
+        <p>
+            Small steps. Supportive guidance.
+            A more informed approach to your wellness journey.
+        </p>
+    </div>
+</div>
 
+<!-- ABOUT -->
 
-    <!-- FOOTER -->
+<section class="about" id="about">
+    <div class="container">
 
-    <footer>
+        <div class="section-heading">
+            <div class="eyebrow">Welcome to Women Nutriva</div>
 
-        <div class="container">
+            <h2>Nutrition Guidance That Starts With You.</h2>
 
-            <img src="women-nutriva-logo.jpeg"
-                 alt="Women Nutriva"
-                 class="footer-logo">
+            <div class="gold-line"></div>
+        </div>
 
-            <h3>Women Nutriva</h3>
+        <div class="about-content">
 
             <p>
-                Supporting your PCOD & PCOS wellness journey.
+                We believe nutrition support should be personal,
+                practical and respectful of each woman's needs.
+                Women Nutriva focuses on PCOD and PCOS, offering
+                personalised nutrition guidance and diet plans
+                to support healthier everyday habits.
+            </p>
+
+            <p>
+                Our aim is to help you feel informed and supported
+                as you work towards your individual wellness goals.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+<!-- SUPPORT -->
+
+<section class="support" id="support">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Our Areas of Focus</div>
+
+            <h2>PCOD & PCOS Nutrition Support</h2>
+
+            <p>
+                Nutrition and lifestyle guidance designed around
+                your goals, preferences and individual needs.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">🌸</div>
+
+                <h3>PCOD Nutrition Support</h3>
+
+                <p>
+                    Personalised nutrition guidance and practical
+                    food habits to support your wellbeing while
+                    navigating PCOD.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌿</div>
+
+                <h3>PCOS Nutrition Support</h3>
+
+                <p>
+                    Individualised diet planning and lifestyle
+                    guidance to help you build sustainable habits
+                    while managing PCOS.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- APPROACH -->
+
+<section class="approach" id="approach">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">A Thoughtful Approach</div>
+
+            <h2>How We Support Your Journey</h2>
+
+            <p>
+                Support that considers you as an individual —
+                not a one-size-fits-all plan.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+
+                <h3>Understand Your Needs</h3>
+
+                <p>
+                    Start a conversation and share your goals,
+                    preferences and questions with us.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+
+                <h3>Personalised Guidance</h3>
+
+                <p>
+                    Discuss nutrition guidance and a diet plan
+                    suited to your individual needs.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+
+                <h3>Build Everyday Habits</h3>
+
+                <p>
+                    Work towards practical, sustainable nutrition
+                    and lifestyle habits over time.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+    <div class="container">
+
+        <div class="eyebrow" style="color:#f5d28b;">
+            Personalised Support
+        </div>
+
+        <h2>
+            Your Goals Matter.<br>
+            Your Needs Come First.
+        </h2>
+
+        <p>
+            Whether you are looking for nutrition guidance,
+            a personalised diet plan or a place to begin
+            asking questions about PCOD or PCOS, reach out
+            to start a conversation.
+        </p>
+
+        <a href="https://ig.me/m/the.nutrihealth"
+           target="_blank"
+           rel="noopener"
+           class="btn">
+            Connect With Us on Instagram →
+        </a>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="contact-box">
+
+            <div class="eyebrow">Let's Connect</div>
+
+            <h2 style="font-family:'Playfair Display',serif;
+                       font-size:38px;
+                       color:#791447;
+                       margin-bottom:18px;">
+                Ready to Take Your Next Step?
+            </h2>
+
+            <p>
+                For consultation enquiries, personalised nutrition
+                guidance and diet plan information, send us
+                a direct message on Instagram.
             </p>
 
             <a href="https://www.instagram.com/the.nutrihealth/"
                target="_blank"
                rel="noopener"
-               class="footer-link">
-                Follow us on Instagram
+               class="btn btn-primary">
+                @the.nutrihealth →
             </a>
 
-            <div class="copyright">
-                © <span id="year"></span> Women Nutriva.
-                All Rights Reserved.
-            </div>
+        </div>
+    </div>
+</section>
 
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <!-- CORRECTED FOOTER LOGO FILENAME -->
+        <img src="women_Nutriva_Image.jpeg"
+             alt="Women Nutriva Logo"
+             class="footer-logo">
+
+        <h3>Women Nutriva</h3>
+
+        <p>
+            Supporting your PCOD & PCOS wellness journey.
+        </p>
+
+        <a href="https://www.instagram.com/the.nutrihealth/"
+           target="_blank"
+           rel="noopener"
+           class="footer-link">
+            Follow us on Instagram
+        </a>
+
+        <div class="copyright">
+            © <span id="year"></span> Women Nutriva.
+            All Rights Reserved.
         </div>
 
-    </footer>
+    </div>
+</footer>
 
+<!-- JAVASCRIPT -->
 
-    <!-- JAVASCRIPT -->
+<script>
 
-    <script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-        const menuBtn = document.getElementById("menuBtn");
-        const navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", function() {
 
-        menuBtn.addEventListener("click", function() {
+    const isOpen = navLinks.classList.toggle("active");
 
-            const isOpen = navLinks.classList.toggle("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
 
-            menuBtn.setAttribute("aria-expanded", isOpen);
-            menuBtn.textContent = isOpen ? "✕" : "☰";
+});
 
-        });
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-        document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", function() {
 
-            link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
 
-                navLinks.classList.remove("active");
-                menuBtn.setAttribute("aria-expanded", "false");
-                menuBtn.textContent = "☰";
+    });
 
-            });
+});
 
-        });
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-
-    </script>
+</script>
 
 </body>
 </html>
