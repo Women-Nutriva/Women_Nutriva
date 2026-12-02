@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Women Nutriva | PCOD & PMOS Nutrition Support</title>
+<title>Women Nutriva | Women's Nutrition & Wellness</title>
 
-<meta name="description" content="Women Nutriva offers personalised nutrition guidance and wellness support for women navigating PCOD and PMOS, formerly known as PCOS.">
+<meta name="description" content="Women Nutriva provides personalised nutrition guidance and wellness support for women navigating PCOD and PMOS.">
 
 <meta name="theme-color" content="#fff5f8">
 
@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --pink: #bd286d;
     --dark-pink: #791447;
@@ -24,6 +25,7 @@
     --cream: #fffaf7;
     --text: #45333d;
     --muted: #806f78;
+    --white: #ffffff;
 }
 
 * {
@@ -51,10 +53,10 @@ a {
     margin: auto;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 
 header {
-    background: rgba(255,255,255,0.97);
+    background: rgba(255,255,255,0.98);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -62,7 +64,7 @@ header {
 }
 
 nav {
-    min-height: 85px;
+    min-height: 95px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -72,21 +74,27 @@ nav {
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
 }
 
 .brand img {
-    width: 75px;
-    height: 75px;
-    object-fit: contain;
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: #fff0f5;
     display: block;
+    flex-shrink: 0;
+    padding: 2px;
 }
 
 .brand-name {
     font-family: 'Playfair Display', serif;
     color: var(--dark-pink);
-    font-size: 23px;
+    font-size: 25px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .nav-links {
@@ -108,8 +116,12 @@ nav {
 .nav-cta {
     background: var(--pink);
     color: white !important;
-    padding: 11px 20px;
+    padding: 11px 21px;
     border-radius: 30px;
+}
+
+.nav-cta:hover {
+    background: var(--dark-pink);
 }
 
 .menu-btn {
@@ -121,7 +133,7 @@ nav {
     cursor: pointer;
 }
 
-/* HERO */
+/* ================= HERO ================= */
 
 .hero {
     background:
@@ -209,7 +221,7 @@ nav {
     font-weight: 600;
 }
 
-/* INTRO */
+/* ================= INTRO ================= */
 
 .intro-strip {
     padding: 45px 0;
@@ -223,7 +235,7 @@ nav {
     color: var(--dark-pink);
 }
 
-/* GENERAL SECTIONS */
+/* ================= GENERAL SECTIONS ================= */
 
 section {
     padding: 85px 0;
@@ -255,7 +267,7 @@ section {
     margin: 22px auto;
 }
 
-/* ABOUT */
+/* ================= ABOUT ================= */
 
 .about {
     background: var(--cream);
@@ -273,7 +285,7 @@ section {
     margin-bottom: 17px;
 }
 
-/* SUPPORT */
+/* ================= SUPPORT ================= */
 
 .support {
     background: #fff3f7;
@@ -316,7 +328,7 @@ section {
     font-size: 14px;
 }
 
-/* APPROACH */
+/* ================= APPROACH ================= */
 
 .approach {
     background: white;
@@ -363,7 +375,7 @@ section {
     font-size: 14px;
 }
 
-/* CTA */
+/* ================= CTA ================= */
 
 .cta-section {
     background: linear-gradient(135deg, #7b1749, #bd286d);
@@ -395,7 +407,7 @@ section {
     transform: translateY(-3px);
 }
 
-/* CONTACT */
+/* ================= CONTACT ================= */
 
 .contact {
     text-align: center;
@@ -412,7 +424,14 @@ section {
     margin-bottom: 20px;
 }
 
-/* FOOTER */
+.contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--dark-pink);
+    margin-bottom: 18px;
+}
+
+/* ================= FOOTER ================= */
 
 footer {
     background: #40152d;
@@ -422,11 +441,12 @@ footer {
 }
 
 .footer-logo {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    background: white;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
     border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: white;
     padding: 3px;
     margin-bottom: 12px;
 }
@@ -458,21 +478,36 @@ footer p {
     color: #d8b7c8;
 }
 
-/* MOBILE */
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+}
 
 @media (max-width: 768px) {
 
     nav {
-        min-height: 75px;
+        min-height: 78px;
+    }
+
+    .brand {
+        gap: 10px;
     }
 
     .brand img {
-        width: 60px;
-        height: 60px;
+        width: 65px;
+        height: 65px;
     }
 
     .brand-name {
-        font-size: 20px;
+        font-size: 19px;
     }
 
     .menu-btn {
@@ -482,7 +517,7 @@ footer p {
     .nav-links {
         display: none;
         position: absolute;
-        top: 75px;
+        top: 78px;
         left: 0;
         width: 100%;
         background: white;
@@ -525,7 +560,12 @@ footer p {
 @media (max-width: 400px) {
 
     .brand-name {
-        font-size: 18px;
+        font-size: 17px;
+    }
+
+    .brand img {
+        width: 58px;
+        height: 58px;
     }
 
     .hero h1 {
@@ -543,33 +583,35 @@ footer p {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-    <div class="container">
-        <nav>
+<div class="container">
+<nav>
 
-            <a href="#home" class="brand">
-                <img src="women-nutriva-logo.webp"
-                     alt="Women Nutriva Logo">
-                <span class="brand-name">Women Nutriva</span>
-            </a>
+    <a href="#home" class="brand">
+        <img src="women-nutriva-logo.webp"
+             alt="Women Nutriva Logo">
+        <span class="brand-name">Women Nutriva</span>
+    </a>
 
-            <button class="menu-btn"
-                    id="menuBtn"
-                    aria-label="Open navigation"
-                    aria-expanded="false">
-                ☰
-            </button>
+    <button class="menu-btn"
+            id="menuBtn"
+            aria-label="Open navigation"
+            aria-expanded="false">
+        ☰
+    </button>
 
-            <div class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#support">Support</a>
-                <a href="#approach">Our Approach</a>
-                <a href="#contact" class="nav-cta">Contact Us</a>
-            </div>
-
-        </nav>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#support">Support</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
     </div>
+
+</nav>
+</div>
 </header>
 
 <main>
@@ -577,257 +619,262 @@ footer p {
 <!-- HOME -->
 
 <section class="hero" id="home">
-    <div class="container">
-        <div class="hero-content">
+<div class="container">
+<div class="hero-content">
 
-            <div class="eyebrow">
-                A Supportive Space for Women's Wellness
-            </div>
-
-            <h1>
-                Your Health Journey Deserves
-                <span>Care & Understanding.</span>
-            </h1>
-
-            <p>
-                Personalised nutrition guidance and diet plans
-                for women navigating PCOD and PMOS, formerly
-                known as PCOS — with practical lifestyle support
-                shaped around individual needs.
-            </p>
-
-            <div class="buttons">
-
-                <a href="https://ig.me/m/the.nutrihealth"
-                   target="_blank"
-                   rel="noopener"
-                   class="btn btn-primary">
-                    Book a Consultation →
-                </a>
-
-                <a href="#about" class="btn btn-secondary">
-                    Discover Our Story
-                </a>
-
-            </div>
-
-            <div class="hero-note">
-                ✦ Every woman deserves individual care ✦
-            </div>
-
-        </div>
+    <div class="eyebrow">
+        A Supportive Space for Women's Wellness
     </div>
+
+    <h1>
+        Your Health Journey Deserves
+        <span>Care & Understanding.</span>
+    </h1>
+
+    <p>
+        Personalised nutrition guidance and diet plans
+        for women navigating PCOD and PMOS, formerly
+        known as PCOS — with practical lifestyle support
+        shaped around individual needs.
+    </p>
+
+    <div class="buttons">
+
+        <a href="https://ig.me/m/the.nutrihealth"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary">
+            Book a Consultation →
+        </a>
+
+        <a href="#about" class="btn btn-secondary">
+            Discover Our Story
+        </a>
+
+    </div>
+
+    <div class="hero-note">
+        ✦ Every woman deserves individual care ✦
+    </div>
+
+</div>
+</div>
 </section>
 
 <!-- INTRO -->
 
 <div class="intro-strip">
-    <div class="container">
-        <p>
-            Small steps. Supportive guidance.
-            A more informed approach to your wellness journey.
-        </p>
-    </div>
+<div class="container">
+    <p>
+        Small steps. Supportive guidance.
+        A more informed approach to your wellness journey.
+    </p>
+</div>
 </div>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <div class="eyebrow">Welcome to Women Nutriva</div>
+    <div class="section-heading">
+        <div class="eyebrow">Welcome to Women Nutriva</div>
 
-            <h2>Nutrition Guidance That Starts With You.</h2>
+        <h2>Nutrition Guidance That Starts With You.</h2>
 
-            <div class="gold-line"></div>
-        </div>
-
-        <div class="about-content">
-
-            <p>
-                We believe nutrition support should be personal,
-                practical and respectful of each woman's needs.
-                Women Nutriva focuses on PCOD and PMOS,
-                previously known as PCOS, offering personalised
-                nutrition guidance and diet plans to support
-                healthier everyday habits.
-            </p>
-
-            <p>
-                Our aim is to help you feel informed and supported
-                as you work towards your individual wellness goals.
-            </p>
-
-        </div>
+        <div class="gold-line"></div>
     </div>
+
+    <div class="about-content">
+
+        <p>
+            We believe nutrition support should be personal,
+            practical and respectful of each woman's needs.
+            Women Nutriva focuses on PCOD and PMOS,
+            previously known as PCOS, offering personalised
+            nutrition guidance and diet plans to support
+            healthier everyday habits.
+        </p>
+
+        <p>
+            Our aim is to help you feel informed and supported
+            as you work towards your individual wellness goals.
+        </p>
+
+    </div>
+
+</div>
 </section>
 
 <!-- SUPPORT -->
 
 <section class="support" id="support">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <div class="eyebrow">Our Areas of Focus</div>
+    <div class="section-heading">
 
-            <h2>PCOD & PMOS Nutrition Support</h2>
+        <div class="eyebrow">Our Areas of Focus</div>
+
+        <h2>PCOD & PMOS Nutrition Support</h2>
+
+        <p>
+            Personalised nutrition and lifestyle guidance
+            designed around your goals, preferences
+            and individual needs.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🌸</div>
+
+            <h3>PCOD Nutrition Support</h3>
 
             <p>
-                Personalised nutrition and lifestyle guidance
-                designed around your goals, preferences
-                and individual needs.
+                Personalised nutrition guidance and practical
+                food habits to support your wellbeing while
+                navigating PCOD.
             </p>
         </div>
 
-        <div class="cards">
+        <div class="card">
+            <div class="card-icon">🌿</div>
 
-            <div class="card">
-                <div class="card-icon">🌸</div>
+            <h3>PMOS Nutrition Support</h3>
 
-                <h3>PCOD Nutrition Support</h3>
-
-                <p>
-                    Personalised nutrition guidance and practical
-                    food habits to support your wellbeing while
-                    navigating PCOD.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">🌿</div>
-
-                <h3>PMOS Nutrition Support</h3>
-
-                <p>
-                    Individualised diet planning and lifestyle
-                    guidance for women navigating Polyendocrine
-                    Metabolic Ovarian Syndrome (PMOS), formerly
-                    known as PCOS.
-                </p>
-            </div>
-
+            <p>
+                Individualised diet planning and lifestyle
+                guidance for women navigating Polyendocrine
+                Metabolic Ovarian Syndrome (PMOS), formerly
+                known as PCOS.
+            </p>
         </div>
+
     </div>
+
+</div>
 </section>
 
 <!-- APPROACH -->
 
 <section class="approach" id="approach">
-    <div class="container">
+<div class="container">
 
-        <div class="section-heading">
-            <div class="eyebrow">A Thoughtful Approach</div>
+    <div class="section-heading">
 
-            <h2>How We Support Your Journey</h2>
+        <div class="eyebrow">A Thoughtful Approach</div>
+
+        <h2>How We Support Your Journey</h2>
+
+        <p>
+            Support that considers you as an individual —
+            not a one-size-fits-all plan.
+        </p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+
+            <h3>Understand Your Needs</h3>
 
             <p>
-                Support that considers you as an individual —
-                not a one-size-fits-all plan.
+                Start a conversation and share your goals,
+                preferences and questions with us.
             </p>
         </div>
 
-        <div class="steps">
+        <div class="step">
+            <div class="step-number">2</div>
 
-            <div class="step">
-                <div class="step-number">1</div>
+            <h3>Personalised Guidance</h3>
 
-                <h3>Understand Your Needs</h3>
-
-                <p>
-                    Start a conversation and share your goals,
-                    preferences and questions with us.
-                </p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">2</div>
-
-                <h3>Personalised Guidance</h3>
-
-                <p>
-                    Discuss nutrition guidance and a diet plan
-                    suited to your individual needs.
-                </p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">3</div>
-
-                <h3>Build Everyday Habits</h3>
-
-                <p>
-                    Work towards practical, sustainable nutrition
-                    and lifestyle habits over time.
-                </p>
-            </div>
-
+            <p>
+                Discuss nutrition guidance and a diet plan
+                suited to your individual needs.
+            </p>
         </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+
+            <h3>Build Everyday Habits</h3>
+
+            <p>
+                Work towards practical, sustainable nutrition
+                and lifestyle habits over time.
+            </p>
+        </div>
+
     </div>
+
+</div>
 </section>
 
-<!-- CALL TO ACTION -->
+<!-- CTA -->
 
 <section class="cta-section">
-    <div class="container">
+<div class="container">
 
-        <div class="eyebrow" style="color:#f5d28b;">
-            Personalised Support
-        </div>
-
-        <h2>
-            Your Goals Matter.<br>
-            Your Needs Come First.
-        </h2>
-
-        <p>
-            Whether you are looking for nutrition guidance,
-            a personalised diet plan or a place to begin
-            asking questions about PCOD or PMOS, reach out
-            to start a conversation.
-        </p>
-
-        <a href="https://ig.me/m/the.nutrihealth"
-           target="_blank"
-           rel="noopener"
-           class="btn">
-            Connect With Us on Instagram →
-        </a>
-
+    <div class="eyebrow" style="color:#f5d28b;">
+        Personalised Support
     </div>
+
+    <h2>
+        Your Goals Matter.<br>
+        Your Needs Come First.
+    </h2>
+
+    <p>
+        Whether you are looking for nutrition guidance,
+        a personalised diet plan or a place to begin
+        asking questions about PCOD or PMOS, reach out
+        to start a conversation.
+    </p>
+
+    <a href="https://ig.me/m/the.nutrihealth"
+       target="_blank"
+       rel="noopener"
+       class="btn">
+        Connect With Us on Instagram →
+    </a>
+
+</div>
 </section>
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
-    <div class="container">
+<div class="container">
 
-        <div class="contact-box">
+    <div class="contact-box">
 
-            <div class="eyebrow">Let's Connect</div>
+        <div class="eyebrow">Let's Connect</div>
 
-            <h2 style="font-family:'Playfair Display',serif;
-                       font-size:38px;
-                       color:#791447;
-                       margin-bottom:18px;">
-                Ready to Take Your Next Step?
-            </h2>
+        <h2 class="contact-title">
+            Ready to Take Your Next Step?
+        </h2>
 
-            <p>
-                For consultation enquiries, personalised nutrition
-                guidance and diet plan information, send us
-                a direct message on Instagram.
-            </p>
+        <p>
+            For consultation enquiries, personalised nutrition
+            guidance and diet plan information, send us
+            a direct message on Instagram.
+        </p>
 
-            <a href="https://www.instagram.com/the.nutrihealth/"
-               target="_blank"
-               rel="noopener"
-               class="btn btn-primary">
-                @the.nutrihealth →
-            </a>
+        <a href="https://www.instagram.com/the.nutrihealth/"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary">
+            @the.nutrihealth →
+        </a>
 
-        </div>
     </div>
+
+</div>
 </section>
 
 </main>
@@ -835,31 +882,31 @@ footer p {
 <!-- FOOTER -->
 
 <footer>
-    <div class="container">
+<div class="container">
 
-        <img src="women-nutriva-logo.webp"
-             alt="Women Nutriva Logo"
-             class="footer-logo">
+    <img src="women-nutriva-logo.webp"
+         alt="Women Nutriva Logo"
+         class="footer-logo">
 
-        <h3>Women Nutriva</h3>
+    <h3>Women Nutriva</h3>
 
-        <p>
-            Supporting your PCOD & PMOS wellness journey.
-        </p>
+    <p>
+        Supporting your PCOD & PMOS wellness journey.
+    </p>
 
-        <a href="https://www.instagram.com/the.nutrihealth/"
-           target="_blank"
-           rel="noopener"
-           class="footer-link">
-            Follow us on Instagram
-        </a>
+    <a href="https://www.instagram.com/the.nutrihealth/"
+       target="_blank"
+       rel="noopener"
+       class="footer-link">
+        Follow us on Instagram
+    </a>
 
-        <div class="copyright">
-            © <span id="year"></span> Women Nutriva.
-            All Rights Reserved.
-        </div>
-
+    <div class="copyright">
+        © <span id="year"></span> Women Nutriva.
+        All Rights Reserved.
     </div>
+
+</div>
 </footer>
 
 <!-- JAVASCRIPT -->
@@ -883,6 +930,7 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", function() {
 
         navLinks.classList.remove("active");
+
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.textContent = "☰";
 
