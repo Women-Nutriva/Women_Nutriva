@@ -2,109 +2,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women.NutriHealth | Women's Wellness</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #333;
-            text-align: center;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-        header {
-            background: #243b55;
-            color: white;
-            padding: 25px;
-        }
+<style>
+:root {
+  --lavender: #b6a4d5;
+  --deep: #54466d;
+  --sage: #a5b49a;
+  --cream: #fbf9f6;
+  --text: #393542;
+}
 
-        nav {
-            background: #141e30;
-            padding: 15px;
-        }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
 
-        .container {
-            padding: 60px 20px;
-        }
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
 
-        .container h2 {
-            color: #243b55;
-            font-size: 32px;
-        }
+header {
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(251,249,246,.96);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #eee8f1;
+}
 
-        .card {
-            background: white;
-            max-width: 500px;
-            margin: 30px auto;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px #0001;
-        }
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--deep);
+}
 
-        button {
-            background: #243b55;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+.logo span {
+  color: #9b86bd;
+}
 
-        button:hover {
-            background: #456b91;
-        }
+nav {
+  display: flex;
+  gap: 30px;
+}
 
-        footer {
-            background: #141e30;
-            color: white;
-            padding: 18px;
-            margin-top: 50px;
-        }
-    </style>
+nav a {
+  text-decoration: none;
+  color: #514a59;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #967db7;
+}
+
+.hero {
+  min-height: 620px;
+  padding: 90px 9%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+  background: linear-gradient(120deg,#f4eff9,#fbf9f6 65%,#eef2eb);
+}
+
+.tag {
+  color: #8873a7;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,5vw,66px);
+  color: #493d5e;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #706a77;
+  max-width: 520px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--deep);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #806b9f;
+  transform: translateY(-3px);
+}
+
+.hero-image {
+  height: 450px;
+  border-radius: 180px 180px 25px 25px;
+  background:
+  linear-gradient(#00000008,#00000008),
+  url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000')
+  center/cover;
+  box-shadow: 0 20px 50px #55436b20;
+}
+
+.intro {
+  padding: 90px 10%;
+  text-align: center;
+}
+
+.intro h2 {
+  font-size: 42px;
+  color: var(--deep);
+  margin: 15px 0;
+}
+
+.intro p {
+  max-width: 750px;
+  margin: auto;
+  color: #77717c;
+}
+
+.section {
+  padding: 85px 9%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2 {
+  font-size: 40px;
+  color: var(--deep);
+  margin: 12px 0;
+}
+
+.section-title p {
+  color: #77717c;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 42px;
+  border: 1px solid #eee9f0;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px #493d5e12;
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 25px;
+  color: var(--deep);
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #77717c;
+}
+
+.approach {
+  background: #f0edf4;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.step {
+  background: #fff;
+  padding: 35px;
+  border-radius: 20px;
+}
+
+.number {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #e9e0f2;
+  color: var(--deep);
+  border-radius: 50%;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.step h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+  color: var(--deep);
+}
+
+.step p {
+  color: #77717c;
+}
+
+.support {
+  padding: 90px 10%;
+  text-align: center;
+  background: linear-gradient(130deg,#e9e1f2,#f8f5fa);
+}
+
+.support h2 {
+  font-size: 43px;
+  color: var(--deep);
+  margin-bottom: 20px;
+}
+
+.support p {
+  max-width: 680px;
+  margin: 0 auto 30px;
+  color: #716b79;
+}
+
+footer {
+  background: #40364e;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #ddd5e6;
+  font-size: 14px;
+}
+
+footer a {
+  color: #e2d4f5;
+  text-decoration: none;
+}
+
+@media(max-width:768px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+  }
+
+  .hero-image {
+    height: 350px;
+  }
+
+  .cards, .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .intro h2, .section-title h2,
+  .support h2 {
+    font-size: 33px;
+  }
+
+  .section {
+    padding: 65px 7%;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Welcome to My Website</h1>
-        <p>My First HTML Webpage</p>
-    </header>
+<header>
+  <div class="logo">Women.<span>NutriHealth</span></div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#support">Support</a>
+    <a href="#approach">Our Approach</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <div class="container" id="home">
-        <h2>Hello, World!</h2>
-        <p>Welcome to my first website hosted on GitHub Pages.</p>
+<section class="hero">
+  <div>
+    <div class="tag">A supportive space for women's wellness</div>
 
-        <div class="card" id="about">
-            <h2>About This Website</h2>
-            <p>This is a dummy webpage created using HTML and CSS.</p>
-            <button onclick="showMessage()">Click Me</button>
-        </div>
+    <h1>Your health journey deserves care and understanding.</h1>
+
+    <p>
+      Personalised nutrition guidance and diet plans for women
+      navigating PCOD and PCOS — with practical lifestyle support
+      shaped around individual needs.
+    </p>
+
+    <a class="btn" href="https://ig.me/m/the.nutrihealth">
+      DM us for consultation ↗
+    </a>
+  </div>
+
+  <div class="hero-image"></div>
+</section>
+
+<section class="intro" id="about">
+  <div class="tag">Welcome to</div>
+  <h2>Women.NutriHealth</h2>
+  <p>
+    A space dedicated to PCOD & PCOS nutrition support.
+    Small steps. Supportive guidance. A more informed
+    approach to your wellness journey.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <div class="tag">About us</div>
+    <h2>Nutrition guidance that starts with you.</h2>
+    <p>
+      Personal, practical and respectful nutrition support.
+    </p>
+  </div>
+
+  <div style="max-width:850px;margin:auto;text-align:center;color:#77717c;">
+    We believe nutrition support should be personal, practical
+    and respectful of each woman's needs. Women.NutriHealth
+    focuses on PCOD and PCOS, offering personalised nutrition
+    guidance and diet plans to support healthier everyday habits.
+
+    <br><br>
+
+    Our aim is to help you feel informed and supported as you
+    work towards your individual wellness goals.
+  </div>
+</section>
+
+<section class="section" id="support">
+  <div class="section-title">
+    <div class="tag">Our areas of focus</div>
+    <h2>PCOD & PCOS Support</h2>
+    <p>
+      Nutrition and lifestyle guidance designed around your
+      goals, preferences and individual needs.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🌸</div>
+      <h3>PCOD Nutrition Support</h3>
+      <p>
+        Personalised nutrition guidance and practical food habits
+        to support your wellbeing while navigating PCOD.
+      </p>
     </div>
 
-    <footer id="contact">
-        <p>© 2026 My First Website | All Rights Reserved</p>
-    </footer>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>PCOS Nutrition Support</h3>
+      <p>
+        Individualised diet planning and lifestyle guidance
+        to help you build sustainable habits while managing PCOS.
+      </p>
+    </div>
+  </div>
+</section>
 
-    <script>
-        function showMessage() {
-            alert("Congratulations! Your webpage is working!");
-        }
-    </script>
+<section class="section approach" id="approach">
+  <div class="section-title">
+    <div class="tag">A thoughtful approach</div>
+    <h2>How we support your journey</h2>
+    <p>
+      Support that considers you as an individual —
+      not a one-size-fits-all plan.
+    </p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="number">01</div>
+      <h3>Understand your needs</h3>
+      <p>
+        Start a conversation and share your goals,
+        preferences and questions with us.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="number">02</div>
+      <h3>Personalised guidance</h3>
+      <p>
+        Discuss nutrition guidance and a diet plan
+        suited to your individual needs.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="number">03</div>
+      <h3>Build everyday habits</h3>
+      <p>
+        Work towards practical, sustainable nutrition
+        and lifestyle habits over time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="support">
+  <div class="tag">Personalised support</div>
+  <h2>Your goals matter. Your needs come first.</h2>
+  <p>
+    Whether you are looking for nutrition guidance,
+    a personalised diet plan or a place to begin asking
+    questions about PCOD or PCOS, reach out to start
+    a conversation.
+  </p>
+  <a class="btn" href="https://ig.me/m/the.nutrihealth">
+    Connect on Instagram ↗
+  </a>
+</section>
+
+<section class="support" id="contact"
+style="background:#fbf9f6;">
+  <div class="tag">Let's connect</div>
+  <h2>Ready to take your next step?</h2>
+  <p>
+    For consultation enquiries, personalised nutrition
+    guidance and diet plan information, send us a
+    direct message on Instagram.
+  </p>
+  <a class="btn" href="https://ig.me/m/the.nutrihealth">
+    DM @the.nutrihealth ↗
+  </a>
+</section>
+
+<footer>
+  <h3>Women.NutriHealth</h3>
+  <p>Supporting your PCOD & PCOS wellness journey.</p>
+  <br>
+  <p>
+    <a href="https://www.instagram.com/the.nutrihealth/"
+    target="_blank">@the.nutrihealth</a>
+  </p>
+  <br>
+  <p>© 2026 Women.NutriHealth. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
