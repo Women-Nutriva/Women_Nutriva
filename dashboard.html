@@ -13,7 +13,19 @@
 body{font-family:'DM Sans',sans-serif;background:#fff8f9;color:#40152d}
 header{background:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1dce5}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:48px;height:48px;object-fit:contain}
+
+/* CIRCULAR LOGO FRAME */
+.brand img{
+    width:58px;
+    height:58px;
+    object-fit:contain;
+    border-radius:50%;
+    border:2px solid #f1cbdc;
+    padding:4px;
+    background:#fff;
+    display:block;
+}
+
 .brand h1{font-family:'Playfair Display',serif;font-size:23px}
 .logout{background:#7b1749;color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
 .container{max-width:1100px;margin:35px auto;padding:0 20px}
@@ -39,7 +51,14 @@ textarea{resize:vertical;min-height:75px}
 .history-item:last-child{border-bottom:0}
 .muted{color:#876779;font-size:13px}
 footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.welcome h2{font-size:27px}header{padding:13px 18px}.brand h1{font-size:19px}}
+
+@media(max-width:700px){
+    .grid{grid-template-columns:1fr}
+    .welcome h2{font-size:27px}
+    header{padding:13px 18px}
+    .brand h1{font-size:19px}
+    .brand img{width:52px;height:52px}
+}
 </style>
 </head>
 
@@ -47,7 +66,7 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 
 <header>
     <div class="brand">
-        <img src="women-nutriva-logo.webp" alt="Women Nutriva">
+        <img src="women-nutriva-logo.webp" alt="Women Nutriva Logo">
         <h1>Women Nutriva</h1>
     </div>
     <button class="logout" id="logoutBtn">Sign Out</button>
