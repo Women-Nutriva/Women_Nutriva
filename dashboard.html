@@ -1,0 +1,538 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wellness Dashboard | Women Nutriva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#fff8f9;color:#40152d}
+header{background:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1dce5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand h1{font-family:'Playfair Display',serif;font-size:23px}
+.logout{background:#7b1749;color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.welcome h2{font-family:'Playfair Display',serif;font-size:32px}
+.welcome p{color:#876779;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}
+.card{background:white;border:1px solid #f1dce5;border-radius:17px;padding:23px;box-shadow:0 6px 22px #6b234508}
+.card h3{font-family:'Playfair Display',serif;font-size:21px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#fff2f6;padding:17px;border-radius:12px}
+.stat strong{display:block;font-size:23px;color:#7b1749;margin-top:7px}
+.stat span{font-size:12px;color:#876779}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ead5df;border-radius:9px;font:inherit;background:#fffdfd;color:#40152d}
+textarea{resize:vertical;min-height:75px}
+.action{background:#7b1749;color:white;border:0;border-radius:9px;padding:12px 17px;margin-top:15px;font-weight:700;cursor:pointer}
+.action:disabled{opacity:.6}
+.message{display:none;padding:12px;border-radius:9px;margin-top:13px;font-size:13px;line-height:1.5}
+.message.show{display:block}
+.success{background:#effaf2;color:#216b39}
+.error{background:#fff0f0;color:#a32135}
+.history-item{padding:12px 0;border-bottom:1px solid #f2e5eb;font-size:14px;line-height:1.6}
+.history-item:last-child{border-bottom:0}
+.muted{color:#876779;font-size:13px}
+footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.welcome h2{font-size:27px}header{padding:13px 18px}.brand h1{font-size:19px}}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="women-nutriva-logo.webp" alt="Women Nutriva">
+        <h1>Women Nutriva</h1>
+    </div>
+    <button class="logout" id="logoutBtn">Sign Out</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome, <span id="memberName">Member</span> 🌸</h2>
+        <p>Your personal wellness space. Take a moment to check in with yourself.</p>
+    </section>
+
+    <section class="grid">
+
+        <div class="card">
+            <h3>My Cycle Overview</h3>
+            <div class="stats">
+                <div class="stat">
+                    <span>Current cycle day</span>
+                    <strong id="cycleDay">—</strong>
+                </div>
+                <div class="stat">
+                    <span>Estimated next period</span>
+                    <strong id="nextPeriod" style="font-size:16px">—</strong>
+                </div>
+            </div>
+            <p class="muted" id="cycleNote" style="margin-top:14px">
+                Log your period to see your cycle overview.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>My Profile</h3>
+            <form id="profileForm">
+                <label for="profileName">Full Name</label>
+                <input id="profileName" type="text" required maxlength="100">
+                <button class="action" type="submit">Save Profile</button>
+            </form>
+            <div id="profileMessage" class="message"></div>
+        </div>
+
+        <div class="card">
+            <h3>Log Your Period</h3>
+            <form id="periodForm">
+                <label for="periodStart">Period Start Date</label>
+                <input id="periodStart" type="date" required>
+
+                <label for="periodEnd">Period End Date (optional)</label>
+                <input id="periodEnd" type="date">
+
+                <label for="periodNotes">Notes (optional)</label>
+                <textarea id="periodNotes" placeholder="Any observations..."></textarea>
+
+                <button class="action" type="submit">Save Period</button>
+            </form>
+            <div id="periodMessage" class="message"></div>
+        </div>
+
+        <div class="card">
+            <h3>Log Your Symptoms</h3>
+            <form id="symptomForm">
+                <label for="symptomDate">Date</label>
+                <input id="symptomDate" type="date" required>
+
+                <label for="symptom">Select Symptom</label>
+                <select id="symptom" required>
+                    <option value="">Choose a symptom</option>
+                    <option>Cramps</option>
+                    <option>Bloating</option>
+                    <option>Headache</option>
+                    <option>Acne</option>
+                    <option>Fatigue</option>
+                    <option>Breast tenderness</option>
+                    <option>Mood changes</option>
+                    <option>Back pain</option>
+                    <option>Nausea</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="severity">Severity (1–5)</label>
+                <select id="severity" required>
+                    <option value="">Choose severity</option>
+                    <option value="1">1 – Very mild</option>
+                    <option value="2">2 – Mild</option>
+                    <option value="3">3 – Moderate</option>
+                    <option value="4">4 – Severe</option>
+                    <option value="5">5 – Very severe</option>
+                </select>
+
+                <label for="symptomNotes">Notes (optional)</label>
+                <textarea id="symptomNotes" placeholder="How are you feeling?"></textarea>
+
+                <button class="action" type="submit">Save Symptom</button>
+            </form>
+            <div id="symptomMessage" class="message"></div>
+        </div>
+
+        <div class="card">
+            <h3>My Cycle Settings</h3>
+            <form id="settingsForm">
+                <label for="cycleLength">Usual Cycle Length (days)</label>
+                <input id="cycleLength" type="number" min="15" max="90" value="28" required>
+
+                <label for="periodLength">Usual Period Duration (days)</label>
+                <input id="periodLength" type="number" min="1" max="15" value="5" required>
+
+                <button class="action" type="submit">Save Cycle Settings</button>
+            </form>
+            <div id="settingsMessage" class="message"></div>
+        </div>
+
+        <div class="card">
+            <h3>Period History</h3>
+            <div id="periodHistory" class="muted">Loading period history...</div>
+        </div>
+
+        <div class="card">
+            <h3>Symptom History</h3>
+            <div id="symptomHistory" class="muted">Loading symptom history...</div>
+        </div>
+
+    </section>
+
+    <p class="muted" style="margin-top:25px;line-height:1.7">
+        Cycle dates and predictions are estimates based on the information you record.
+        They are not a medical diagnosis and should not be used as contraception.
+        Consult a qualified healthcare professional for medical concerns.
+    </p>
+
+</main>
+
+<footer>
+    © 2026 Women Nutriva · Your wellness matters 🌸
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let averageCycleLength = 28;
+let averagePeriodLength = 5;
+
+function localDateString(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    return new Date(value + "T00:00:00").toLocaleDateString(
+        undefined,
+        { day: "numeric", month: "short", year: "numeric" }
+    );
+}
+
+function showMessage(id, text, type) {
+    const box = $(id);
+    box.textContent = text;
+    box.className = "message show " + type;
+}
+
+async function initialise() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace("auth.html");
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    $("symptomDate").value = localDateString();
+    $("periodStart").max = localDateString();
+    $("periodEnd").max = localDateString();
+    $("symptomDate").max = localDateString();
+
+    await loadDashboard();
+}
+
+async function loadDashboard() {
+    const [profileResult, settingsResult, periodsResult, symptomsResult] =
+        await Promise.all([
+            supabaseClient.from("profiles")
+                .select("full_name")
+                .eq("id", currentUser.id)
+                .maybeSingle(),
+
+            supabaseClient.from("cycle_settings")
+                .select("average_cycle_length, average_period_length")
+                .eq("user_id", currentUser.id)
+                .maybeSingle(),
+
+            supabaseClient.from("period_logs")
+                .select("start_date, end_date, notes")
+                .eq("user_id", currentUser.id)
+                .order("start_date", { ascending: false }),
+
+            supabaseClient.from("symptom_logs")
+                .select("logged_on, symptom, severity, notes")
+                .eq("user_id", currentUser.id)
+                .order("logged_on", { ascending: false })
+                .limit(20)
+        ]);
+
+    if (profileResult.error || settingsResult.error ||
+        periodsResult.error || symptomsResult.error) {
+        console.error(
+            profileResult.error,
+            settingsResult.error,
+            periodsResult.error,
+            symptomsResult.error
+        );
+        alert("Some dashboard information could not be loaded. Please refresh.");
+    }
+
+    const profile = profileResult.data;
+    const settings = settingsResult.data;
+    const periods = periodsResult.data || [];
+    const symptoms = symptomsResult.data || [];
+
+    const name = profile?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        "Member";
+
+    $("memberName").textContent = name;
+    $("profileName").value = name;
+
+    if (settings) {
+        averageCycleLength = settings.average_cycle_length;
+        averagePeriodLength = settings.average_period_length;
+    }
+
+    $("cycleLength").value = averageCycleLength;
+    $("periodLength").value = averagePeriodLength;
+
+    renderCycle(periods);
+    renderPeriods(periods);
+    renderSymptoms(symptoms);
+}
+
+function renderCycle(periods) {
+    if (!periods.length) {
+        $("cycleDay").textContent = "—";
+        $("nextPeriod").textContent = "—";
+        $("cycleNote").textContent =
+            "Add your first period record to begin tracking your cycle.";
+        return;
+    }
+
+    const latest = new Date(periods[0].start_date + "T00:00:00");
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    const daysSince = Math.floor((today - latest) / 86400000);
+
+    if (daysSince < 0) {
+        $("cycleDay").textContent = "—";
+        $("nextPeriod").textContent = "—";
+        $("cycleNote").textContent =
+            "Your latest recorded period starts in the future. Check your period history.";
+        return;
+    }
+
+    const cycleDay = (daysSince % averageCycleLength) + 1;
+    const next = new Date(latest);
+    next.setDate(next.getDate() + averageCycleLength);
+
+    $("cycleDay").textContent = cycleDay;
+    $("nextPeriod").textContent = formatDate(localDateString(next));
+
+    $("cycleNote").textContent =
+        "Based on your latest logged period and your saved average cycle length. This is an estimate.";
+}
+
+function renderPeriods(periods) {
+    const container = $("periodHistory");
+    container.replaceChildren();
+
+    if (!periods.length) {
+        container.textContent = "No period records yet.";
+        return;
+    }
+
+    periods.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+
+        const strong = document.createElement("strong");
+        strong.textContent = formatDate(item.start_date);
+
+        const detail = document.createElement("div");
+        detail.className = "muted";
+        detail.textContent = item.end_date
+            ? "Ended: " + formatDate(item.end_date)
+            : "End date not recorded";
+
+        div.append(strong, detail);
+
+        if (item.notes) {
+            const note = document.createElement("div");
+            note.className = "muted";
+            note.textContent = item.notes;
+            div.append(note);
+        }
+
+        container.append(div);
+    });
+}
+
+function renderSymptoms(symptoms) {
+    const container = $("symptomHistory");
+    container.replaceChildren();
+
+    if (!symptoms.length) {
+        container.textContent = "No symptom records yet.";
+        return;
+    }
+
+    symptoms.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "history-item";
+
+        const strong = document.createElement("strong");
+        strong.textContent = item.symptom;
+
+        const detail = document.createElement("div");
+        detail.className = "muted";
+        detail.textContent =
+            formatDate(item.logged_on) + " · Severity " + item.severity + "/5";
+
+        div.append(strong, detail);
+
+        if (item.notes) {
+            const note = document.createElement("div");
+            note.className = "muted";
+            note.textContent = item.notes;
+            div.append(note);
+        }
+
+        container.append(div);
+    });
+}
+
+$("profileForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const name = $("profileName").value.trim();
+    if (!name) return;
+
+    const { error } = await supabaseClient
+        .from("profiles")
+        .update({ full_name: name, updated_at: new Date().toISOString() })
+        .eq("id", currentUser.id);
+
+    if (error) {
+        showMessage("profileMessage", error.message, "error");
+        return;
+    }
+
+    $("memberName").textContent = name;
+    showMessage("profileMessage", "Profile updated successfully.", "success");
+});
+
+$("periodForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const start = $("periodStart").value;
+    const end = $("periodEnd").value;
+    const notes = $("periodNotes").value.trim();
+
+    if (start > localDateString()) {
+        showMessage("periodMessage", "Period start date cannot be in the future.", "error");
+        return;
+    }
+
+    if (end && end < start) {
+        showMessage("periodMessage", "End date cannot be earlier than start date.", "error");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("period_logs")
+        .insert({
+            user_id: currentUser.id,
+            start_date: start,
+            end_date: end || null,
+            notes: notes || null
+        });
+
+    if (error) {
+        showMessage("periodMessage", error.code === "23505"
+            ? "A period record already exists for this start date."
+            : error.message, "error");
+        return;
+    }
+
+    $("periodForm").reset();
+    $("periodStart").max = localDateString();
+    $("periodEnd").max = localDateString();
+
+    showMessage("periodMessage", "Period record saved successfully.", "success");
+    await loadDashboard();
+});
+
+$("symptomForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const date = $("symptomDate").value;
+
+    if (date > localDateString()) {
+        showMessage("symptomMessage", "Please choose today or an earlier date.", "error");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("symptom_logs")
+        .insert({
+            user_id: currentUser.id,
+            logged_on: date,
+            symptom: $("symptom").value,
+            severity: Number($("severity").value),
+            notes: $("symptomNotes").value.trim() || null
+        });
+
+    if (error) {
+        showMessage("symptomMessage", error.message, "error");
+        return;
+    }
+
+    $("symptomForm").reset();
+    $("symptomDate").value = localDateString();
+    showMessage("symptomMessage", "Symptom saved successfully.", "success");
+    await loadDashboard();
+});
+
+$("settingsForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const cycle = Number($("cycleLength").value);
+    const duration = Number($("periodLength").value);
+
+    if (cycle < 15 || cycle > 90 || duration < 1 || duration > 15) {
+        showMessage("settingsMessage", "Please enter valid cycle settings.", "error");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("cycle_settings")
+        .upsert({
+            user_id: currentUser.id,
+            average_cycle_length: cycle,
+            average_period_length: duration,
+            updated_at: new Date().toISOString()
+        }, { onConflict: "user_id" });
+
+    if (error) {
+        showMessage("settingsMessage", error.message, "error");
+        return;
+    }
+
+    averageCycleLength = cycle;
+    averagePeriodLength = duration;
+
+    showMessage("settingsMessage", "Cycle settings saved.", "success");
+    await loadDashboard();
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Unable to sign out. Please try again.");
+        return;
+    }
+
+    window.location.replace("auth.html");
+});
+
+initialise();
+</script>
+
+</body>
+</html>
