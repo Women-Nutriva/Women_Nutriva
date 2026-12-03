@@ -52,11 +52,6 @@ a {
     margin: auto;
 }
 
-/* SIGNED-IN GREETING */
-#welcomeName { overflow-wrap: anywhere; }
-.account-box [hidden] { display: none !important; }
-.account-create { font-family: inherit; font-size: 14px; cursor: pointer; background: transparent; }
-
 /* HEADER */
 
 header {
@@ -788,8 +783,7 @@ footer p {
         <a href="#support">Support</a>
         <a href="#approach">Our Approach</a>
         <a href="learn.html">Learn &amp; Understand</a>
-        <a href="auth.html" class="nav-signin" id="navSignIn">Sign In</a>
-        <a href="dashboard.html" class="nav-tracker">Track Period</a>
+        <a href="auth.html" class="nav-tracker">Track Period</a>
         <a href="#contact" class="nav-cta">Contact Us</a>
     </div>
 
@@ -875,12 +869,12 @@ footer p {
             <span>✓ Cycle Insights</span>
         </div>
 
-        <a href="dashboard.html" class="btn btn-primary">
+        <a href="auth.html" class="btn btn-primary">
             Track Your Period →
         </a>
 
         <p class="tracker-note">
-            Sign in or create an account to access your personal tracker.
+            Sign in or create an account to continue to your personal tracker.
             Your cycle records are intended to be private to your account.
         </p>
     </div>
@@ -1105,31 +1099,6 @@ footer p {
             </p>
         </div>
 
-        <div class="account-box" id="accountBox">
-            <div id="signedOutContent">
-                <div class="account-icon">♡</div>
-                <h2>Your Wellness Journey Starts Here</h2>
-                <p>
-                    Create your Women Nutriva account or sign in to access
-                    your private period tracker, record your cycle, and keep
-                    your personal cycle history in one place.
-                </p>
-                <div class="account-actions">
-                    <a href="auth.html" class="btn btn-primary">Sign In</a>
-                    <a href="auth.html" class="account-create">Create Account</a>
-                </div>
-            </div>
-            <div id="signedInContent" hidden>
-                <div class="account-icon">♡</div>
-                <div class="eyebrow">You're signed in</div>
-                <h2 id="welcomeName">Welcome!</h2>
-                <p>Your account is ready. Your personal cycle tracker is available whenever you choose to open it.</p>
-                <div class="account-actions">
-                    <a href="dashboard.html" class="btn btn-primary">Track Period →</a>
-                    <button type="button" class="account-create" id="signOutButton">Sign Out</button>
-                </div>
-            </div>
-        </div>
 
     </div>
 
@@ -1168,10 +1137,6 @@ footer p {
 </div>
 </footer>
 
-<!-- SUPABASE AUTH SESSION -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-
 <!-- JAVASCRIPT -->
 
 <script>
@@ -1203,67 +1168,6 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 
 document.getElementById("year").textContent =
     new Date().getFullYear();
-
-// Show the signed-in member's name on the homepage.
-// The tracker itself opens only when the member clicks a Track Period link/button.
-(async function updateHomepageAuthState() {
-    const client = window.supabaseClient || window.sb ||
-        (typeof supabase !== "undefined" ? supabase : null);
-    const signedOut = document.getElementById("signedOutContent");
-    const signedIn = document.getElementById("signedInContent");
-    const welcomeName = document.getElementById("welcomeName");
-    const navSignIn = document.getElementById("navSignIn");
-    const signOutButton = document.getElementById("signOutButton");
-
-    function showSignedOut() {
-        signedOut.hidden = false;
-        signedIn.hidden = true;
-        navSignIn.textContent = "Sign In";
-        navSignIn.href = "auth.html";
-    }
-
-    async function showSignedIn(user) {
-        let name = user.user_metadata?.full_name ||
-                   user.user_metadata?.name || "";
-        if (!name && client) {
-            try {
-                const { data } = await client.from("profiles")
-                    .select("full_name").eq("id", user.id).maybeSingle();
-                name = data?.full_name || "";
-            } catch (error) {
-                console.warn("Could not load profile name:", error);
-            }
-        }
-        if (!name) name = user.email ? user.email.split("@")[0] : "there";
-        welcomeName.textContent = "Welcome, " + name + "!";
-        signedOut.hidden = true;
-        signedIn.hidden = false;
-        navSignIn.textContent = "My Account";
-        navSignIn.href = "#contact";
-    }
-
-    if (!client || !client.auth) {
-        console.error("Supabase client not found. Check supabase-config.js.");
-        showSignedOut();
-        return;
-    }
-
-    const { data: { session } } = await client.auth.getSession();
-    if (session?.user) await showSignedIn(session.user);
-    else showSignedOut();
-
-    client.auth.onAuthStateChange((_event, sessionNow) => {
-        if (sessionNow?.user) showSignedIn(sessionNow.user);
-        else showSignedOut();
-    });
-
-    signOutButton.addEventListener("click", async () => {
-        signOutButton.disabled = true;
-        const { error } = await client.auth.signOut();
-        signOutButton.disabled = false;
-        if (error) alert("Could not sign out. Please try again.");
-    });
-})();
 
 </script>
 
