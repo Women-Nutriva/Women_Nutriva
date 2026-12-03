@@ -337,6 +337,20 @@ section {
     font-size: 12px !important;
 }
 
+.nav-signin {
+    color: var(--burgundy);
+    font-weight: 700;
+    padding: 9px 16px;
+    border: 1px solid var(--pink);
+    border-radius: 24px;
+    transition: all 0.25s ease;
+}
+
+.nav-signin:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
 .nav-tracker {
     color: var(--dark-pink);
     border: 1px solid var(--gold);
@@ -351,7 +365,7 @@ section {
 
 @media (max-width: 768px) {
     .tracker-panel { padding: 35px 22px; }
-    .nav-tracker { border: 0; padding: 0; }
+    .nav-tracker, .nav-signin { border: 0; padding: 0; }
 }
 
 /* ABOUT */
@@ -692,7 +706,8 @@ footer p {
         <a href="#support">Support</a>
         <a href="#approach">Our Approach</a>
         <a href="learn.html">Learn &amp; Understand</a>
-        <a href="auth.html" class="nav-tracker">Period Tracker</a>
+        <a href="auth.html" class="nav-signin">Sign In</a>
+        <a href="dashboard.html" class="nav-tracker">Track Period</a>
         <a href="#contact" class="nav-cta">Contact Us</a>
     </div>
 
@@ -778,8 +793,8 @@ footer p {
             <span>✓ Cycle Insights</span>
         </div>
 
-        <a href="auth.html" class="btn btn-primary">
-            Access Period Tracker →
+        <a href="dashboard.html" class="btn btn-primary">
+            Track Your Period →
         </a>
 
         <p class="tracker-note">
