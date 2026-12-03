@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Access | Women Nutriva</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:'DM Sans',sans-serif;
+    background:#fff8f9;
+    color:#40152d;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+.container{width:100%;max-width:440px}
+.brand{text-align:center;margin-bottom:25px}
+.brand img{width:76px;height:76px;object-fit:contain}
+.brand h1{
+    font-family:'Playfair Display',serif;
+    font-size:32px;margin-top:8px
+}
+.brand p{color:#876779;font-size:14px;margin-top:5px}
+.card{
+    background:white;padding:32px;
+    border-radius:20px;
+    box-shadow:0 12px 40px #6b234512;
+    border:1px solid #f3dce5
+}
+.tabs{display:flex;gap:10px;margin-bottom:25px}
+.tabs button{
+    flex:1;padding:12px;border:0;border-radius:10px;
+    background:#fff0f5;color:#7b1749;
+    font-weight:700;cursor:pointer;font-size:14px
+}
+.tabs button.active{background:#7b1749;color:white}
+h2{
+    font-family:'Playfair Display',serif;
+    font-size:27px;margin-bottom:8px
+}
+.subtitle{font-size:13px;color:#876779;margin-bottom:22px}
+label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
+input{
+    width:100%;padding:13px 14px;
+    border:1px solid #ead5df;border-radius:10px;
+    font:inherit;outline:none;background:#fffdfd
+}
+input:focus{border-color:#bd286d;box-shadow:0 0 0 3px #bd286d15}
+.submit{
+    width:100%;margin-top:23px;padding:14px;
+    border:0;border-radius:10px;
+    background:#7b1749;color:white;
+    font-size:15px;font-weight:700;cursor:pointer
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.message{
+    display:none;margin-top:17px;padding:12px;
+    border-radius:9px;font-size:13px;line-height:1.5
+}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#a32135}
+.message.success{background:#effaf2;color:#216b39}
+.home{text-align:center;margin-top:22px;font-size:13px}
+.home a{color:#9c285b;font-weight:700;text-decoration:none}
+.terms{font-size:11px;color:#927d89;line-height:1.6;margin-top:17px}
+@media(max-width:480px){.card{padding:24px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="brand">
+    <img src="women-nutriva-logo.webp" alt="Women Nutriva logo">
+    <h1>Women Nutriva</h1>
+    <p>A supportive space for your wellness journey</p>
+</div>
+
+<div class="card">
+
+<div class="tabs">
+    <button id="loginTab" class="active" type="button">Sign In</button>
+    <button id="signupTab" type="button">Create Account</button>
+</div>
+
+<h2 id="formTitle">Welcome Back</h2>
+<p class="subtitle" id="formSubtitle">Sign in to access your personal wellness space.</p>
+
+<form id="authForm">
+
+    <div id="nameField" style="display:none">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" autocomplete="name" placeholder="Enter your full name">
+    </div>
+
+    <label for="email">Email Address</label>
+    <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+
+    <button class="submit" id="submitBtn" type="submit">Sign In</button>
+
+</form>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<p class="terms">
+    Your personal information and cycle records are private.
+    By creating an account, you agree to use this platform for
+    personal wellness tracking. It is not a medical diagnosis
+    or a substitute for professional care.
+</p>
+
+</div>
+
+<div class="home">
+    <a href="index.html">← Back to Women Nutriva</a>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+const form = document.getElementById("authForm");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const nameField = document.getElementById("nameField");
+const fullName = document.getElementById("fullName");
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+
+let mode = "login";
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message show " + type;
+}
+
+function setMode(newMode) {
+    mode = newMode;
+    const signup = mode === "signup";
+
+    loginTab.classList.toggle("active", !signup);
+    signupTab.classList.toggle("active", signup);
+    nameField.style.display = signup ? "block" : "none";
+    fullName.required = signup;
+    password.autocomplete = signup ? "new-password" : "current-password";
+
+    document.getElementById("formTitle").textContent =
+        signup ? "Create Your Account" : "Welcome Back";
+
+    document.getElementById("formSubtitle").textContent =
+        signup
+        ? "Join Women Nutriva and begin your personal wellness journey."
+        : "Sign in to access your personal wellness space.";
+
+    submitBtn.textContent = signup ? "Create Account" : "Sign In";
+    message.className = "message";
+}
+
+loginTab.addEventListener("click", () => setMode("login"));
+signupTab.addEventListener("click", () => setMode("signup"));
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Please wait...";
+    message.className = "message";
+
+    try {
+        if (mode === "signup") {
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email.value.trim(),
+                password: password.value,
+                options: {
+                    data: {
+                        full_name: fullName.value.trim()
+                    },
+                    emailRedirectTo: new URL(
+                        "dashboard.html",
+                        window.location.href
+                    ).href
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+                window.location.href = "dashboard.html";
+                return;
+            }
+
+            showMessage(
+                "Account created! Please check your email and click the verification link before signing in.",
+                "success"
+            );
+
+        } else {
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: email.value.trim(),
+                password: password.value
+            });
+
+            if (error) throw error;
+
+            window.location.href = "dashboard.html";
+            return;
+        }
+
+    } catch (error) {
+        showMessage(error.message || "Something went wrong. Please try again.", "error");
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = mode === "signup" ? "Create Account" : "Sign In";
+});
+</script>
+
+</body>
+</html>
