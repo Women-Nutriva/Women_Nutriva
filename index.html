@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Women Nutriva | Women's Nutrition & Wellness</title>
+
 <meta name="description" content="Women Nutriva provides personalised nutrition guidance and wellness support for women navigating PCOD and PMOS.">
+
 <meta name="theme-color" content="#fff5f8">
 <meta name="robots" content="index, follow">
 
@@ -97,7 +99,7 @@ nav {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 30px;
 }
 
 .nav-links a {
@@ -262,6 +264,94 @@ section {
     width: 65px;
     background: var(--gold);
     margin: 22px auto;
+}
+
+
+/* PERIOD TRACKER PROMOTION */
+.period-tracker {
+    background: linear-gradient(135deg, #fff0f5, #fffaf4);
+    padding: 85px 0;
+}
+
+.tracker-panel {
+    max-width: 900px;
+    margin: auto;
+    padding: 48px 42px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #f2dce6;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(90,30,55,0.06);
+}
+
+.tracker-flower {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--light-pink);
+    font-size: 32px;
+}
+
+.tracker-panel h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(32px, 4vw, 43px);
+    line-height: 1.25;
+    margin-bottom: 16px;
+}
+
+.tracker-panel > p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.tracker-features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 27px 0;
+}
+
+.tracker-features span {
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: var(--light-pink);
+    color: var(--dark-pink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tracker-panel .btn {
+    margin-top: 8px;
+}
+
+.tracker-note {
+    margin-top: 17px !important;
+    font-size: 12px !important;
+}
+
+.nav-tracker {
+    color: var(--dark-pink);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 9px 15px;
+    white-space: nowrap;
+}
+
+.nav-tracker:hover {
+    background: var(--light-pink);
+}
+
+@media (max-width: 768px) {
+    .tracker-panel { padding: 35px 22px; }
+    .nav-tracker { border: 0; padding: 0; }
 }
 
 /* ABOUT */
@@ -477,13 +567,9 @@ footer p {
 
 /* MOBILE RESPONSIVENESS */
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
     .nav-links {
-        gap: 14px;
-    }
-
-    .nav-links a {
-        font-size: 13px;
+        gap: 18px;
     }
 
     .brand-name {
@@ -575,6 +661,7 @@ footer p {
         text-align: center;
     }
 }
+
 </style>
 </head>
 
@@ -605,8 +692,8 @@ footer p {
         <a href="#support">Support</a>
         <a href="#approach">Our Approach</a>
         <a href="learn.html">Learn &amp; Understand</a>
-        <a href="#contact">Contact Us</a>
-        <a href="auth.html" class="nav-cta">Sign In / Sign Up</a>
+        <a href="auth.html" class="nav-tracker">Period Tracker</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
     </div>
 
 </nav>
@@ -639,10 +726,7 @@ footer p {
 
     <div class="buttons">
 
-        <a href="https://forms.gle/ygW3yG9pnqDZ6opk9"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-primary">
+        <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             Book a Consultation →
         </a>
 
@@ -670,6 +754,42 @@ footer p {
     </p>
 </div>
 </div>
+
+
+<!-- PERIOD TRACKER -->
+
+<section class="period-tracker" id="period-tracker">
+<div class="container">
+
+    <div class="tracker-panel">
+        <div class="tracker-flower" aria-hidden="true">🌸</div>
+        <div class="eyebrow">Understand Your Cycle</div>
+        <h2>Your Cycle, Your Wellness Journey.</h2>
+        <p>
+            Keep track of your menstrual cycle in one personal space.
+            Record period dates, note symptoms, explore your cycle history
+            and view estimated cycle information based on the details you log.
+        </p>
+
+        <div class="tracker-features">
+            <span>✓ Menstrual Calendar</span>
+            <span>✓ Period History</span>
+            <span>✓ Symptom Tracking</span>
+            <span>✓ Cycle Insights</span>
+        </div>
+
+        <a href="auth.html" class="btn btn-primary">
+            Access Period Tracker →
+        </a>
+
+        <p class="tracker-note">
+            Sign in or create an account to access your personal tracker.
+            Your cycle records are intended to be private to your account.
+        </p>
+    </div>
+
+</div>
+</section>
 
 <!-- ABOUT -->
 
@@ -835,10 +955,7 @@ footer p {
         to start a conversation.
     </p>
 
-    <a href="https://forms.gle/ygW3yG9pnqDZ6opk9"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn">
+    <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="btn">
         Request an Appointment →
     </a>
 
@@ -874,8 +991,7 @@ footer p {
 
         <p style="margin-top:24px;">
             Email:
-            <a href="mailto:womencurenutriva@gmail.com"
-               style="color:var(--pink);font-weight:700;">
+            <a href="mailto:womencurenutriva@gmail.com" style="color:var(--pink);font-weight:700;">
                 womencurenutriva@gmail.com
             </a>
         </p>
