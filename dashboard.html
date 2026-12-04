@@ -118,6 +118,12 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
  <h3>My Profile</h3>
  <form id="profileForm">
   <label for="profileName">Full Name</label><input id="profileName" type="text" required maxlength="100">
+  <label for="profileDob">Date of Birth</label><input id="profileDob" type="date" max="">
+  <label for="profileAge">Age</label><input id="profileAge" type="text" readonly placeholder="Calculated automatically">
+  <label for="profileHeight">Height (cm)</label><input id="profileHeight" type="number" min="50" max="250" step="0.1" placeholder="e.g. 165">
+  <label for="profileWeight">Weight (kg)</label><input id="profileWeight" type="number" min="10" max="300" step="0.1" placeholder="e.g. 60">
+  <label for="profileBmi">BMI</label><input id="profileBmi" type="text" readonly placeholder="Calculated automatically">
+  <p class="muted" style="margin-top:8px;line-height:1.5">Age is calculated from your date of birth. BMI is calculated from your height and weight; it is a screening measure, not a diagnosis.</p>
   <button class="action" type="submit">Save Profile</button>
  </form>
  <div id="profileMessage" class="message"></div>
@@ -176,7 +182,8 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
  <div class="report-preview">
   <strong>Your report will include:</strong>
   <ul>
-   <li>Profile and cycle settings</li>
+   <li>Profile details, date of birth, age, height, weight and BMI</li>
+   <li>Cycle settings</li>
    <li>Recorded period dates and duration</li>
    <li>Cycle lengths and average cycle length</li>
    <li>Symptom records and severity</li>
@@ -239,7 +246,7 @@ async function initialise(){
 
 async function loadDashboard(){
  const [profileResult,settingsResult,periodsResult,symptomsResult]=await Promise.all([
-  supabaseClient.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle(),
+  supabaseClient.from("profiles").select("full_name,date_of_birth,height_cm,weight_kg").eq("id",currentUser.id).maybeSingle(),
   supabaseClient.from("cycle_settings").select("average_cycle_length, average_period_length").eq("user_id",currentUser.id).maybeSingle(),
   supabaseClient.from("period_logs").select("start_date, end_date, notes").eq("user_id",currentUser.id).order("start_date",{ascending:false}),
   supabaseClient.from("symptom_logs").select("logged_on, symptom, severity, notes").eq("user_id",currentUser.id).order("logged_on",{ascending:false}).limit(20)
@@ -252,6 +259,10 @@ async function loadDashboard(){
  savedPeriods=periods;
  const name=profile?.full_name||currentUser.user_metadata?.full_name||"Member";
  $("memberName").textContent=name;$("profileName").value=name;
+ $("profileDob").value=profile?.date_of_birth||"";
+ $("profileHeight").value=profile?.height_cm??"";
+ $("profileWeight").value=profile?.weight_kg??"";
+ updateProfileCalculations();
  if(settings){averageCycleLength=Number(settings.average_cycle_length)||28;averagePeriodLength=Number(settings.average_period_length)||5;}
  $("cycleLength").value=averageCycleLength;$("periodLength").value=averagePeriodLength;
  renderCycle(periods);renderCalendar(periods);renderPeriods(periods);renderSymptoms(symptoms);
@@ -353,9 +364,34 @@ $("prevMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMont
 $("nextMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar(savedPeriods);});
 
 /* Profile */
+function calculateAge(dob){
+ if(!dob)return null;
+ const birth=parseLocalDate(dob),today=new Date();
+ if(birth>today)return null;
+ let age=today.getFullYear()-birth.getFullYear();
+ if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;
+ return age;
+}
+function calculateBmi(heightCm,weightKg){
+ const h=Number(heightCm),w=Number(weightKg);
+ if(!heightCm||!weightKg||!Number.isFinite(h)||!Number.isFinite(w)||h<=0||w<=0)return null;
+ return w/((h/100)**2);
+}
+function updateProfileCalculations(){
+ const dob=$("profileDob").value,age=calculateAge(dob),bmi=calculateBmi($("profileHeight").value,$("profileWeight").value);
+ $("profileAge").value=age===null?(dob?"Please enter a valid date":""):age+" years";
+ $("profileBmi").value=bmi===null?"":bmi.toFixed(1);
+}
+$("profileDob").max=localDateString();
+["profileDob","profileHeight","profileWeight"].forEach(id=>$(id).addEventListener("input",updateProfileCalculations));
 $("profileForm").addEventListener("submit",async event=>{
- event.preventDefault();const name=$("profileName").value.trim();if(!name)return;
- const {error}=await supabaseClient.from("profiles").upsert({id:currentUser.id,full_name:name,updated_at:new Date().toISOString()},{onConflict:"id"});
+ event.preventDefault();const name=$("profileName").value.trim(),dob=$("profileDob").value;
+ const height=$("profileHeight").value,weight=$("profileWeight").value;
+ if(!name)return;
+ if(dob&&calculateAge(dob)===null){showMessage("profileMessage","Please enter a valid date of birth that is not in the future.","error");return;}
+ if(height&&(Number(height)<50||Number(height)>250)){showMessage("profileMessage","Please enter a height between 50 and 250 cm.","error");return;}
+ if(weight&&(Number(weight)<10||Number(weight)>300)){showMessage("profileMessage","Please enter a weight between 10 and 300 kg.","error");return;}
+ const {error}=await supabaseClient.from("profiles").upsert({id:currentUser.id,full_name:name,date_of_birth:dob||null,height_cm:height?Number(height):null,weight_kg:weight?Number(weight):null,updated_at:new Date().toISOString()},{onConflict:"id"});
  if(error){showMessage("profileMessage",error.message,"error");return;}
  $("memberName").textContent=name;showMessage("profileMessage","Profile updated successfully.","success");
 });
@@ -401,7 +437,7 @@ $("exportReportBtn").addEventListener("click",async()=>{
   const [periodResult,symptomResult,profileResult,settingsResult]=await Promise.all([
    supabaseClient.from("period_logs").select("start_date,end_date,notes").eq("user_id",currentUser.id).order("start_date",{ascending:true}),
    supabaseClient.from("symptom_logs").select("logged_on,symptom,severity,notes").eq("user_id",currentUser.id).order("logged_on",{ascending:true}),
-   supabaseClient.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle(),
+   supabaseClient.from("profiles").select("full_name,date_of_birth,height_cm,weight_kg").eq("id",currentUser.id).maybeSingle(),
    supabaseClient.from("cycle_settings").select("average_cycle_length,average_period_length").eq("user_id",currentUser.id).maybeSingle()
   ]);
   if(periodResult.error)throw periodResult.error;
@@ -437,6 +473,16 @@ $("exportReportBtn").addEventListener("click",async()=>{
 
   addHeading("1. Member Information");
   addText("Name: "+name);
+  const dob=profileResult.data?.date_of_birth||"";
+  const age=calculateAge(dob);
+  const height=profileResult.data?.height_cm;
+  const weight=profileResult.data?.weight_kg;
+  const bmi=calculateBmi(height,weight);
+  addText("Date of birth: "+(dob?formatDate(dob):"Not provided"));
+  addText("Age: "+(age===null?"Not provided":age+" years"));
+  addText("Height: "+(height?height+" cm":"Not provided"));
+  addText("Weight: "+(weight?weight+" kg":"Not provided"));
+  addText("BMI: "+(bmi===null?"Not available":bmi.toFixed(1)));
   addText("Report generated: "+new Date().toLocaleString());
 
   addHeading("2. Cycle Settings");
