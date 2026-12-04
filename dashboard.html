@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Wellness Dashboard | Women Nutriva</title>
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:#fff8f9;color:#40152d}
@@ -30,14 +27,14 @@ label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #ead5df;border-radius:9px;font:inherit;background:#fffdfd;color:#40152d}
 textarea{resize:vertical;min-height:75px}
 .action{background:#7b1749;color:white;border:0;border-radius:9px;padding:12px 17px;margin-top:15px;font-weight:700;cursor:pointer}
-.message{display:none;padding:12px;border-radius:9px;margin-top:13px;font-size:13px;line-height:1.5}
+.action:disabled{opacity:.65;cursor:wait}
+.message{display:none;padding:12px;border-radius:9px;margin-top:13px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .message.show{display:block}
 .success{background:#effaf2;color:#216b39}
 .error{background:#fff0f0;color:#a32135}
 .history-item{padding:12px 0;border-bottom:1px solid #f2e5eb;font-size:14px;line-height:1.6}
 .muted{color:#876779;font-size:13px}
 footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
-
 /* Calendar */
 .calendar-card{grid-column:1/-1}
 .calendar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
@@ -56,7 +53,10 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 .legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#765b6a}
 .legend-dot{width:12px;height:12px;border-radius:4px;display:inline-block}
 .calendar-note{font-size:12px;color:#876779;line-height:1.6;margin-top:14px}
-
+.report-intro{color:#876779;font-size:13px;line-height:1.7}
+.report-preview{background:#fff2f6;padding:16px;border-radius:12px;margin-top:15px}
+.report-preview strong{color:#7b1749}
+.report-preview ul{margin:10px 0 0 20px;color:#765b6a;font-size:13px;line-height:2}
 @media(max-width:700px){
  .grid{grid-template-columns:1fr}
  .welcome h2{font-size:27px}
@@ -71,9 +71,7 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="brand">
   <img src="women-nutriva-logo.webp" alt="Women Nutriva Logo">
@@ -83,67 +81,43 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 </header>
 
 <main class="container">
-
 <section class="welcome">
  <h2>Welcome, <span id="memberName">Member</span> 🌸</h2>
  <p>Your personal wellness space. Take a moment to check in with yourself.</p>
 </section>
 
 <section class="grid">
-
 <div class="card">
  <h3>My Cycle Overview</h3>
  <div class="stats">
-  <div class="stat">
-   <span>Current cycle day</span>
-   <strong id="cycleDay">—</strong>
-  </div>
-  <div class="stat">
-   <span>Estimated next period</span>
-   <strong id="nextPeriod" style="font-size:16px">—</strong>
-  </div>
+  <div class="stat"><span>Current cycle day</span><strong id="cycleDay">—</strong></div>
+  <div class="stat"><span>Estimated next period</span><strong id="nextPeriod" style="font-size:16px">—</strong></div>
  </div>
  <p class="muted" id="cycleNote" style="margin-top:14px">Log your period to see your cycle overview.</p>
 </div>
 
-<!-- MENSTRUAL CALENDAR -->
 <div class="card calendar-card">
  <h3>My Menstrual Calendar 🌸</h3>
-
  <div class="calendar-top">
-  <div class="calendar-nav">
-   <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
-  </div>
+  <div class="calendar-nav"><button type="button" id="prevMonth" aria-label="Previous month">‹</button></div>
   <div class="calendar-month" id="calendarMonth"></div>
-  <div class="calendar-nav">
-   <button type="button" id="nextMonth" aria-label="Next month">›</button>
-  </div>
+  <div class="calendar-nav"><button type="button" id="nextMonth" aria-label="Next month">›</button></div>
  </div>
-
- <div class="weekdays">
-  <div>Sun</div><div>Mon</div><div>Tue</div>
-  <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
- </div>
-
+ <div class="weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
  <div class="calendar-days" id="calendarDays"></div>
-
  <div class="legend">
   <span class="legend-item"><i class="legend-dot" style="background:#c83c65"></i>Recorded period</span>
   <span class="legend-item"><i class="legend-dot" style="background:#f9dce6;border:1px solid #f2bfd1"></i>Predicted period</span>
   <span class="legend-item"><i class="legend-dot" style="background:#fff0b8;border:1px solid #f3d66e"></i>Fertile window</span>
   <span class="legend-item"><i class="legend-dot" style="background:#f5d45d;border:1px solid #d4a91c"></i>Estimated ovulation</span>
  </div>
-
- <p class="calendar-note" id="calendarNote">
-  Log your period to start tracking your cycle.
- </p>
+ <p class="calendar-note" id="calendarNote">Log your period to start tracking your cycle.</p>
 </div>
 
 <div class="card">
  <h3>My Profile</h3>
  <form id="profileForm">
-  <label for="profileName">Full Name</label>
-  <input id="profileName" type="text" required maxlength="100">
+  <label for="profileName">Full Name</label><input id="profileName" type="text" required maxlength="100">
   <button class="action" type="submit">Save Profile</button>
  </form>
  <div id="profileMessage" class="message"></div>
@@ -152,15 +126,9 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 <div class="card">
  <h3>Log Your Period</h3>
  <form id="periodForm">
-  <label for="periodStart">Period Start Date</label>
-  <input id="periodStart" type="date" required>
-
-  <label for="periodEnd">Period End Date (optional)</label>
-  <input id="periodEnd" type="date">
-
-  <label for="periodNotes">Notes (optional)</label>
-  <textarea id="periodNotes" placeholder="Any observations..."></textarea>
-
+  <label for="periodStart">Period Start Date</label><input id="periodStart" type="date" required>
+  <label for="periodEnd">Period End Date (optional)</label><input id="periodEnd" type="date">
+  <label for="periodNotes">Notes (optional)</label><textarea id="periodNotes" placeholder="Any observations..."></textarea>
   <button class="action" type="submit">Save Period</button>
  </form>
  <div id="periodMessage" class="message"></div>
@@ -169,30 +137,16 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 <div class="card">
  <h3>Log Your Symptoms</h3>
  <form id="symptomForm">
-  <label for="symptomDate">Date</label>
-  <input id="symptomDate" type="date" required>
-
+  <label for="symptomDate">Date</label><input id="symptomDate" type="date" required>
   <label for="symptom">Select Symptom</label>
   <select id="symptom" required>
-   <option value="">Choose a symptom</option>
-   <option>Cramps</option><option>Bloating</option><option>Headache</option>
-   <option>Acne</option><option>Fatigue</option>
-   <option>Breast tenderness</option><option>Mood changes</option>
-   <option>Back pain</option><option>Nausea</option><option>Other</option>
+   <option value="">Choose a symptom</option><option>Cramps</option><option>Bloating</option><option>Headache</option><option>Acne</option><option>Fatigue</option><option>Breast tenderness</option><option>Mood changes</option><option>Back pain</option><option>Nausea</option><option>Other</option>
   </select>
-
   <label for="severity">Severity (1–5)</label>
   <select id="severity" required>
-   <option value="">Choose severity</option>
-   <option value="1">1 – Very mild</option>
-   <option value="2">2 – Mild</option>
-   <option value="3">3 – Moderate</option>
-   <option value="4">4 – Severe</option>
-   <option value="5">5 – Very severe</option>
+   <option value="">Choose severity</option><option value="1">1 – Very mild</option><option value="2">2 – Mild</option><option value="3">3 – Moderate</option><option value="4">4 – Severe</option><option value="5">5 – Very severe</option>
   </select>
-
-  <label for="symptomNotes">Notes (optional)</label>
-  <textarea id="symptomNotes" placeholder="How are you feeling?"></textarea>
+  <label for="symptomNotes">Notes (optional)</label><textarea id="symptomNotes" placeholder="How are you feeling?"></textarea>
   <button class="action" type="submit">Save Symptom</button>
  </form>
  <div id="symptomMessage" class="message"></div>
@@ -201,43 +155,54 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 <div class="card">
  <h3>My Cycle Settings</h3>
  <form id="settingsForm">
-  <label for="cycleLength">Usual Cycle Length (days)</label>
-  <input id="cycleLength" type="number" min="15" max="90" value="28" required>
-
-  <label for="periodLength">Usual Period Duration (days)</label>
-  <input id="periodLength" type="number" min="1" max="15" value="5" required>
-
+  <label for="cycleLength">Usual Cycle Length (days)</label><input id="cycleLength" type="number" min="15" max="90" value="28" required>
+  <label for="periodLength">Usual Period Duration (days)</label><input id="periodLength" type="number" min="1" max="15" value="5" required>
   <button class="action" type="submit">Save Cycle Settings</button>
  </form>
  <div id="settingsMessage" class="message"></div>
 </div>
 
 <div class="card">
- <h3>Period History</h3>
- <div id="periodHistory" class="muted">Loading period history...</div>
+ <h3>Period History</h3><div id="periodHistory" class="muted">Loading period history...</div>
 </div>
-
 <div class="card">
- <h3>Symptom History</h3>
- <div id="symptomHistory" class="muted">Loading symptom history...</div>
+ <h3>Symptom History</h3><div id="symptomHistory" class="muted">Loading symptom history...</div>
 </div>
 
+<!-- PDF REPORT -->
+<div class="card" style="grid-column:1/-1">
+ <h3>Download Your Cycle Report</h3>
+ <p class="report-intro">Prepare a summary of your recorded menstrual cycles and symptoms to share with your doctor during your consultation.</p>
+ <div class="report-preview">
+  <strong>Your report will include:</strong>
+  <ul>
+   <li>Profile and cycle settings</li>
+   <li>Recorded period dates and duration</li>
+   <li>Cycle lengths and average cycle length</li>
+   <li>Symptom records and severity</li>
+   <li>Estimated next period, fertile window and ovulation</li>
+   <li>Report generation date</li>
+  </ul>
+ </div>
+ <button class="action" type="button" id="exportReportBtn">↓ Download PDF Report</button>
+ <div id="reportMessage" class="message"></div>
+ <p class="muted" style="margin-top:12px;line-height:1.6">Your report contains personal health information. Keep it private and share it only with people you trust.</p>
+</div>
 </section>
 
 <p class="muted" style="margin-top:25px;line-height:1.7">
  Cycle dates, fertile-window estimates and predictions are based on the information you record. Ovulation can vary from cycle to cycle. This calendar is not a medical diagnosis and should not be used as contraception. Consult a qualified healthcare professional for medical concerns.
 </p>
-
 </main>
 
 <footer>© 2026 Women Nutriva · Your wellness matters 🌸</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
 const $ = id => document.getElementById(id);
-
 let currentUser = null;
 let averageCycleLength = 28;
 let averagePeriodLength = 5;
@@ -245,543 +210,308 @@ let savedPeriods = [];
 let calendarMonth = new Date(new Date().getFullYear(),new Date().getMonth(),1);
 
 function localDateString(date=new Date()){
- const y=date.getFullYear();
- const m=String(date.getMonth()+1).padStart(2,"0");
- const d=String(date.getDate()).padStart(2,"0");
+ const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
  return `${y}-${m}-${d}`;
 }
-
 function parseLocalDate(value){
  const [y,m,d]=value.split("-").map(Number);
  return new Date(y,m-1,d);
 }
-
-function addDays(date,days){
- const result=new Date(date);
- result.setDate(result.getDate()+days);
- return result;
-}
-
+function addDays(date,days){const result=new Date(date);result.setDate(result.getDate()+days);return result;}
 function formatDate(value){
  if(!value)return "—";
- return parseLocalDate(value).toLocaleDateString(undefined,{
-  day:"numeric",month:"short",year:"numeric"
- });
+ return parseLocalDate(value).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
 }
-
 function showMessage(id,text,type){
- const box=$(id);
- box.textContent=text;
- box.className="message show "+type;
+ const box=$(id);box.textContent=text;box.className="message show "+type;
 }
 
 async function initialise(){
  const {data,error}=await supabaseClient.auth.getSession();
-
- if(error||!data.session){
-  window.location.replace("auth.html");
-  return;
- }
-
+ if(error||!data.session){window.location.replace("auth.html");return;}
  currentUser=data.session.user;
-
  $("symptomDate").value=localDateString();
  $("periodStart").max=localDateString();
  $("periodEnd").max=localDateString();
  $("symptomDate").max=localDateString();
-
  await loadDashboard();
 }
 
 async function loadDashboard(){
-
- const [profileResult,settingsResult,periodsResult,symptomsResult]=
- await Promise.all([
-
-  supabaseClient.from("profiles")
-   .select("full_name")
-   .eq("id",currentUser.id)
-   .maybeSingle(),
-
-  supabaseClient.from("cycle_settings")
-   .select("average_cycle_length, average_period_length")
-   .eq("user_id",currentUser.id)
-   .maybeSingle(),
-
-  supabaseClient.from("period_logs")
-   .select("start_date, end_date, notes")
-   .eq("user_id",currentUser.id)
-   .order("start_date",{ascending:false}),
-
-  supabaseClient.from("symptom_logs")
-   .select("logged_on, symptom, severity, notes")
-   .eq("user_id",currentUser.id)
-   .order("logged_on",{ascending:false})
-   .limit(20)
+ const [profileResult,settingsResult,periodsResult,symptomsResult]=await Promise.all([
+  supabaseClient.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle(),
+  supabaseClient.from("cycle_settings").select("average_cycle_length, average_period_length").eq("user_id",currentUser.id).maybeSingle(),
+  supabaseClient.from("period_logs").select("start_date, end_date, notes").eq("user_id",currentUser.id).order("start_date",{ascending:false}),
+  supabaseClient.from("symptom_logs").select("logged_on, symptom, severity, notes").eq("user_id",currentUser.id).order("logged_on",{ascending:false}).limit(20)
  ]);
-
- if(profileResult.error||settingsResult.error||
- periodsResult.error||symptomsResult.error){
-  console.error(profileResult.error,settingsResult.error,
-   periodsResult.error,symptomsResult.error);
+ if(profileResult.error||settingsResult.error||periodsResult.error||symptomsResult.error){
+  console.error(profileResult.error,settingsResult.error,periodsResult.error,symptomsResult.error);
   alert("Some dashboard information could not be loaded. Please refresh.");
  }
-
- const profile=profileResult.data;
- const settings=settingsResult.data;
- const periods=periodsResult.data||[];
- const symptoms=symptomsResult.data||[];
-
+ const profile=profileResult.data,settings=settingsResult.data,periods=periodsResult.data||[],symptoms=symptomsResult.data||[];
  savedPeriods=periods;
-
- const name=profile?.full_name||
-  currentUser.user_metadata?.full_name||"Member";
-
- $("memberName").textContent=name;
- $("profileName").value=name;
-
- if(settings){
-  averageCycleLength=Number(settings.average_cycle_length)||28;
-  averagePeriodLength=Number(settings.average_period_length)||5;
- }
-
- $("cycleLength").value=averageCycleLength;
- $("periodLength").value=averagePeriodLength;
-
- renderCycle(periods);
- renderCalendar(periods);
- renderPeriods(periods);
- renderSymptoms(symptoms);
+ const name=profile?.full_name||currentUser.user_metadata?.full_name||"Member";
+ $("memberName").textContent=name;$("profileName").value=name;
+ if(settings){averageCycleLength=Number(settings.average_cycle_length)||28;averagePeriodLength=Number(settings.average_period_length)||5;}
+ $("cycleLength").value=averageCycleLength;$("periodLength").value=averagePeriodLength;
+ renderCycle(periods);renderCalendar(periods);renderPeriods(periods);renderSymptoms(symptoms);
 }
 
-/* Calculate upcoming cycle estimates */
+/* Cycle estimates */
 function getPrediction(periods){
-
- const starts=periods
-  .map(p=>p.start_date)
-  .filter(Boolean)
-  .sort();
-
+ const starts=periods.map(p=>p.start_date).filter(Boolean).sort();
  if(!starts.length)return null;
-
  const today=parseLocalDate(localDateString());
- let lastStart=parseLocalDate(starts[starts.length-1]);
-
- if(lastStart>today){
-  return {futureStart:null,note:"Your latest recorded period starts in the future. Please check your history."};
- }
-
+ const lastStart=parseLocalDate(starts[starts.length-1]);
+ if(lastStart>today)return {futureStart:null,note:"Your latest recorded period starts in the future. Please check your history."};
  let nextStart=addDays(lastStart,averageCycleLength);
-
- while(nextStart<today){
-  nextStart=addDays(nextStart,averageCycleLength);
- }
-
- const ovulation=addDays(nextStart,-14);
- const fertileStart=addDays(ovulation,-5);
- const fertileEnd=addDays(ovulation,1);
-
- const predictedStarts=[];
- let cursor=new Date(nextStart);
-
- for(let i=0;i<4;i++){
-  predictedStarts.push(new Date(cursor));
-  cursor=addDays(cursor,averageCycleLength);
- }
-
- return {
-  futureStart:nextStart,
-  predictedStarts,
-  ovulation,
-  fertileStart,
-  fertileEnd
- };
+ while(nextStart<today)nextStart=addDays(nextStart,averageCycleLength);
+ const ovulation=addDays(nextStart,-14),fertileStart=addDays(ovulation,-5),fertileEnd=addDays(ovulation,1);
+ const predictedStarts=[];let cursor=new Date(nextStart);
+ for(let i=0;i<4;i++){predictedStarts.push(new Date(cursor));cursor=addDays(cursor,averageCycleLength);}
+ return {futureStart:nextStart,predictedStarts,ovulation,fertileStart,fertileEnd};
 }
 
-/* Render monthly calendar */
 function renderCalendar(periods){
-
- const box=$("calendarDays");
- box.replaceChildren();
-
- const year=calendarMonth.getFullYear();
- const month=calendarMonth.getMonth();
-
- $("calendarMonth").textContent=
-  calendarMonth.toLocaleDateString(undefined,{month:"long",year:"numeric"});
-
- const firstDay=new Date(year,month,1).getDay();
- const totalDays=new Date(year,month+1,0).getDate();
-
- for(let i=0;i<firstDay;i++){
-  const blank=document.createElement("div");
-  blank.className="day empty";
-  box.append(blank);
- }
-
- /* Actual period dates */
+ const box=$("calendarDays");box.replaceChildren();
+ const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+ $("calendarMonth").textContent=calendarMonth.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const firstDay=new Date(year,month,1).getDay(),totalDays=new Date(year,month+1,0).getDate();
+ for(let i=0;i<firstDay;i++){const blank=document.createElement("div");blank.className="day empty";box.append(blank);}
  const actualDates=new Set();
-
  periods.forEach(item=>{
   const start=parseLocalDate(item.start_date);
-  let end=item.end_date
-   ?parseLocalDate(item.end_date)
-   :addDays(start,averagePeriodLength-1);
-
-  if(!item.end_date){
-   const today=parseLocalDate(localDateString());
-   if(end>today)end=today;
-  }
-
-  for(let date=new Date(start);date<=end;date=addDays(date,1)){
-   actualDates.add(localDateString(date));
-  }
+  let end=item.end_date?parseLocalDate(item.end_date):addDays(start,averagePeriodLength-1);
+  if(!item.end_date){const today=parseLocalDate(localDateString());if(end>today)end=today;}
+  for(let date=new Date(start);date<=end;date=addDays(date,1))actualDates.add(localDateString(date));
  });
-
- const prediction=getPrediction(periods);
- const predictedDates=new Set();
- const fertileDates=new Set();
+ const prediction=getPrediction(periods),predictedDates=new Set(),fertileDates=new Set();
  let ovulationDate="";
-
  if(prediction?.predictedStarts){
-
-  prediction.predictedStarts.forEach(start=>{
-   for(let i=0;i<averagePeriodLength;i++){
-    predictedDates.add(localDateString(addDays(start,i)));
-   }
-  });
-
+  prediction.predictedStarts.forEach(start=>{for(let i=0;i<averagePeriodLength;i++)predictedDates.add(localDateString(addDays(start,i)));});
   ovulationDate=localDateString(prediction.ovulation);
-
-  for(let date=new Date(prediction.fertileStart);
-      date<=prediction.fertileEnd;
-      date=addDays(date,1)){
-   fertileDates.add(localDateString(date));
-  }
+  for(let date=new Date(prediction.fertileStart);date<=prediction.fertileEnd;date=addDays(date,1))fertileDates.add(localDateString(date));
  }
-
  for(let day=1;day<=totalDays;day++){
-
-  const date=new Date(year,month,day);
-  const key=localDateString(date);
-
-  const cell=document.createElement("div");
-  cell.className="day";
-  cell.textContent=day;
-
+  const date=new Date(year,month,day),key=localDateString(date),cell=document.createElement("div");
+  cell.className="day";cell.textContent=day;
   if(key===localDateString())cell.classList.add("today");
-
-  /* Priority: actual period > predicted period > ovulation > fertile */
-  if(actualDates.has(key)){
-   cell.classList.add("actual");
-  }else if(predictedDates.has(key)){
-   cell.classList.add("predicted");
-  }else if(key===ovulationDate){
-   cell.classList.add("ovulation");
-  }else if(fertileDates.has(key)){
-   cell.classList.add("fertile");
-  }
-
-  let label=date.toLocaleDateString(undefined,{
-   month:"long",day:"numeric",year:"numeric"
-  });
-
+  if(actualDates.has(key))cell.classList.add("actual");
+  else if(predictedDates.has(key))cell.classList.add("predicted");
+  else if(key===ovulationDate)cell.classList.add("ovulation");
+  else if(fertileDates.has(key))cell.classList.add("fertile");
+  let label=date.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
   if(actualDates.has(key))label+=" — recorded period";
   else if(predictedDates.has(key))label+=" — predicted period";
   else if(key===ovulationDate)label+=" — estimated ovulation";
   else if(fertileDates.has(key))label+=" — estimated fertile window";
-
-  cell.title=label;
-  cell.setAttribute("aria-label",label);
-  box.append(cell);
+  cell.title=label;cell.setAttribute("aria-label",label);box.append(cell);
  }
-
- if(!periods.length){
-  $("calendarNote").textContent=
-   "Log your first period to begin. Your recorded and estimated dates will appear here.";
- }else if(prediction?.note){
-  $("calendarNote").textContent=prediction.note;
- }else if(prediction){
-  $("calendarNote").textContent=
-   "Estimated next period: "+formatDate(localDateString(prediction.futureStart))+
-   ". Fertile window: "+formatDate(localDateString(prediction.fertileStart))+
-   " – "+formatDate(localDateString(prediction.fertileEnd))+
-   ". Estimated ovulation: "+formatDate(ovulationDate)+
-   ". Actual dates may vary.";
- }
+ if(!periods.length)$("calendarNote").textContent="Log your first period to begin. Your recorded and estimated dates will appear here.";
+ else if(prediction?.note)$("calendarNote").textContent=prediction.note;
+ else if(prediction)$("calendarNote").textContent="Estimated next period: "+formatDate(localDateString(prediction.futureStart))+". Fertile window: "+formatDate(localDateString(prediction.fertileStart))+" – "+formatDate(localDateString(prediction.fertileEnd))+". Estimated ovulation: "+formatDate(localDateString(prediction.ovulation))+". Actual dates may vary.";
 }
 
-/* Cycle overview */
 function renderCycle(periods){
-
- if(!periods.length){
-  $("cycleDay").textContent="—";
-  $("nextPeriod").textContent="—";
-  $("cycleNote").textContent=
-   "Add your first period record to begin tracking your cycle.";
-  return;
- }
-
- const starts=periods.map(p=>p.start_date).filter(Boolean).sort();
- const latest=parseLocalDate(starts[starts.length-1]);
- const today=parseLocalDate(localDateString());
-
+ if(!periods.length){$("cycleDay").textContent="—";$("nextPeriod").textContent="—";$("cycleNote").textContent="Add your first period record to begin tracking your cycle.";return;}
+ const starts=periods.map(p=>p.start_date).filter(Boolean).sort(),latest=parseLocalDate(starts[starts.length-1]),today=parseLocalDate(localDateString());
  const daysSince=Math.floor((today-latest)/86400000);
-
- if(daysSince<0){
-  $("cycleDay").textContent="—";
-  $("nextPeriod").textContent="—";
-  $("cycleNote").textContent=
-   "Your latest recorded period starts in the future. Check your period history.";
-  return;
- }
-
- const cycleDay=(daysSince%averageCycleLength)+1;
-
- let next=addDays(latest,averageCycleLength);
- while(next<today)next=addDays(next,averageCycleLength);
-
- $("cycleDay").textContent=cycleDay;
+ if(daysSince<0){$("cycleDay").textContent="—";$("nextPeriod").textContent="—";$("cycleNote").textContent="Your latest recorded period starts in the future. Check your period history.";return;}
+ $("cycleDay").textContent=(daysSince%averageCycleLength)+1;
+ let next=addDays(latest,averageCycleLength);while(next<today)next=addDays(next,averageCycleLength);
  $("nextPeriod").textContent=formatDate(localDateString(next));
- $("cycleNote").textContent=
-  "Based on your latest logged period and saved average cycle length. This is an estimate.";
+ $("cycleNote").textContent="Based on your latest logged period and saved average cycle length. This is an estimate.";
 }
 
-/* Period history */
 function renderPeriods(periods){
-
- const container=$("periodHistory");
- container.replaceChildren();
-
- if(!periods.length){
-  container.textContent="No period records yet.";
-  return;
- }
-
+ const container=$("periodHistory");container.replaceChildren();
+ if(!periods.length){container.textContent="No period records yet.";return;}
  periods.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="history-item";
-
-  const strong=document.createElement("strong");
-  strong.textContent=formatDate(item.start_date);
-
-  const detail=document.createElement("div");
-  detail.className="muted";
-  detail.textContent=item.end_date
-   ?"Ended: "+formatDate(item.end_date)
-   :"End date not recorded";
-
+  const div=document.createElement("div");div.className="history-item";
+  const strong=document.createElement("strong");strong.textContent=formatDate(item.start_date);
+  const detail=document.createElement("div");detail.className="muted";detail.textContent=item.end_date?"Ended: "+formatDate(item.end_date):"End date not recorded";
   div.append(strong,detail);
-
-  if(item.notes){
-   const note=document.createElement("div");
-   note.className="muted";
-   note.textContent=item.notes;
-   div.append(note);
-  }
-
+  if(item.notes){const note=document.createElement("div");note.className="muted";note.textContent=item.notes;div.append(note);}
   container.append(div);
  });
 }
-
-/* Symptom history */
 function renderSymptoms(symptoms){
-
- const container=$("symptomHistory");
- container.replaceChildren();
-
- if(!symptoms.length){
-  container.textContent="No symptom records yet.";
-  return;
- }
-
+ const container=$("symptomHistory");container.replaceChildren();
+ if(!symptoms.length){container.textContent="No symptom records yet.";return;}
  symptoms.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="history-item";
-
-  const strong=document.createElement("strong");
-  strong.textContent=item.symptom;
-
-  const detail=document.createElement("div");
-  detail.className="muted";
-  detail.textContent=
-   formatDate(item.logged_on)+" · Severity "+item.severity+"/5";
-
+  const div=document.createElement("div");div.className="history-item";
+  const strong=document.createElement("strong");strong.textContent=item.symptom;
+  const detail=document.createElement("div");detail.className="muted";detail.textContent=formatDate(item.logged_on)+" · Severity "+item.severity+"/5";
   div.append(strong,detail);
-
-  if(item.notes){
-   const note=document.createElement("div");
-   note.className="muted";
-   note.textContent=item.notes;
-   div.append(note);
-  }
-
+  if(item.notes){const note=document.createElement("div");note.className="muted";note.textContent=item.notes;div.append(note);}
   container.append(div);
  });
 }
 
 /* Calendar navigation */
-$("prevMonth").addEventListener("click",()=>{
- calendarMonth=new Date(
-  calendarMonth.getFullYear(),
-  calendarMonth.getMonth()-1,
-  1
- );
- renderCalendar(savedPeriods);
-});
+$("prevMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar(savedPeriods);});
+$("nextMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar(savedPeriods);});
 
-$("nextMonth").addEventListener("click",()=>{
- calendarMonth=new Date(
-  calendarMonth.getFullYear(),
-  calendarMonth.getMonth()+1,
-  1
- );
- renderCalendar(savedPeriods);
-});
-
-/* Profile form */
+/* Profile */
 $("profileForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- const name=$("profileName").value.trim();
- if(!name)return;
-
- const {error}=await supabaseClient.from("profiles").upsert({
-  id:currentUser.id,
-  full_name:name,
-  updated_at:new Date().toISOString()
- },{onConflict:"id"});
-
- if(error){
-  showMessage("profileMessage",error.message,"error");
-  return;
- }
-
- $("memberName").textContent=name;
- showMessage("profileMessage","Profile updated successfully.","success");
+ event.preventDefault();const name=$("profileName").value.trim();if(!name)return;
+ const {error}=await supabaseClient.from("profiles").upsert({id:currentUser.id,full_name:name,updated_at:new Date().toISOString()},{onConflict:"id"});
+ if(error){showMessage("profileMessage",error.message,"error");return;}
+ $("memberName").textContent=name;showMessage("profileMessage","Profile updated successfully.","success");
 });
 
-/* Period form */
+/* Period logging */
 $("periodForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- const start=$("periodStart").value;
- const end=$("periodEnd").value;
- const notes=$("periodNotes").value.trim();
-
- if(start>localDateString()){
-  showMessage("periodMessage","Period start date cannot be in the future.","error");
-  return;
- }
-
- if(end&&end<start){
-  showMessage("periodMessage","End date cannot be earlier than start date.","error");
-  return;
- }
-
- if(end&&end>localDateString()){
-  showMessage("periodMessage","Period end date cannot be in the future.","error");
-  return;
- }
-
- const {error}=await supabaseClient.from("period_logs").insert({
-  user_id:currentUser.id,
-  start_date:start,
-  end_date:end||null,
-  notes:notes||null
- });
-
- if(error){
-  showMessage("periodMessage",
-   error.code==="23505"
-    ?"A period record already exists for this start date."
-    :error.message,
-   "error"
-  );
-  return;
- }
-
- $("periodForm").reset();
- $("periodStart").max=localDateString();
- $("periodEnd").max=localDateString();
-
- showMessage("periodMessage","Period record saved successfully.","success");
-
- /* Reload records and refresh calendar */
- await loadDashboard();
+ event.preventDefault();const start=$("periodStart").value,end=$("periodEnd").value,notes=$("periodNotes").value.trim();
+ if(start>localDateString()){showMessage("periodMessage","Period start date cannot be in the future.","error");return;}
+ if(end&&end<start){showMessage("periodMessage","End date cannot be earlier than start date.","error");return;}
+ if(end&&end>localDateString()){showMessage("periodMessage","Period end date cannot be in the future.","error");return;}
+ const {error}=await supabaseClient.from("period_logs").insert({user_id:currentUser.id,start_date:start,end_date:end||null,notes:notes||null});
+ if(error){showMessage("periodMessage",error.code==="23505"?"A period record already exists for this start date.":error.message,"error");return;}
+ $("periodForm").reset();$("periodStart").max=localDateString();$("periodEnd").max=localDateString();
+ showMessage("periodMessage","Period record saved successfully.","success");await loadDashboard();
 });
 
-/* Symptom form */
+/* Symptom logging */
 $("symptomForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- const date=$("symptomDate").value;
-
- if(date>localDateString()){
-  showMessage("symptomMessage","Please choose today or an earlier date.","error");
-  return;
- }
-
- const {error}=await supabaseClient.from("symptom_logs").insert({
-  user_id:currentUser.id,
-  logged_on:date,
-  symptom:$("symptom").value,
-  severity:Number($("severity").value),
-  notes:$("symptomNotes").value.trim()||null
- });
-
- if(error){
-  showMessage("symptomMessage",error.message,"error");
-  return;
- }
-
- $("symptomForm").reset();
- $("symptomDate").value=localDateString();
-
- showMessage("symptomMessage","Symptom saved successfully.","success");
- await loadDashboard();
+ event.preventDefault();const date=$("symptomDate").value;
+ if(date>localDateString()){showMessage("symptomMessage","Please choose today or an earlier date.","error");return;}
+ const {error}=await supabaseClient.from("symptom_logs").insert({user_id:currentUser.id,logged_on:date,symptom:$("symptom").value,severity:Number($("severity").value),notes:$("symptomNotes").value.trim()||null});
+ if(error){showMessage("symptomMessage",error.message,"error");return;}
+ $("symptomForm").reset();$("symptomDate").value=localDateString();
+ showMessage("symptomMessage","Symptom saved successfully.","success");await loadDashboard();
 });
 
-/* Cycle settings form */
+/* Cycle settings */
 $("settingsForm").addEventListener("submit",async event=>{
- event.preventDefault();
+ event.preventDefault();const cycle=Number($("cycleLength").value),duration=Number($("periodLength").value);
+ if(cycle<15||cycle>90||duration<1||duration>15){showMessage("settingsMessage","Please enter valid cycle settings.","error");return;}
+ const {error}=await supabaseClient.from("cycle_settings").upsert({user_id:currentUser.id,average_cycle_length:cycle,average_period_length:duration,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(error){showMessage("settingsMessage",error.message,"error");return;}
+ averageCycleLength=cycle;averagePeriodLength=duration;
+ showMessage("settingsMessage","Cycle settings saved.","success");await loadDashboard();
+});
 
- const cycle=Number($("cycleLength").value);
- const duration=Number($("periodLength").value);
+/* Generate a doctor-friendly PDF report */
+$("exportReportBtn").addEventListener("click",async()=>{
+ const button=$("exportReportBtn");
+ button.disabled=true;button.textContent="Preparing your report...";
+ try{
+  if(!window.jspdf?.jsPDF)throw new Error("PDF library did not load. Check your internet connection and refresh.");
+  const [periodResult,symptomResult,profileResult,settingsResult]=await Promise.all([
+   supabaseClient.from("period_logs").select("start_date,end_date,notes").eq("user_id",currentUser.id).order("start_date",{ascending:true}),
+   supabaseClient.from("symptom_logs").select("logged_on,symptom,severity,notes").eq("user_id",currentUser.id).order("logged_on",{ascending:true}),
+   supabaseClient.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle(),
+   supabaseClient.from("cycle_settings").select("average_cycle_length,average_period_length").eq("user_id",currentUser.id).maybeSingle()
+  ]);
+  if(periodResult.error)throw periodResult.error;
+  if(symptomResult.error)throw symptomResult.error;
+  if(profileResult.error)throw profileResult.error;
+  if(settingsResult.error)throw settingsResult.error;
 
- if(cycle<15||cycle>90||duration<1||duration>15){
-  showMessage("settingsMessage","Please enter valid cycle settings.","error");
-  return;
+  const periods=periodResult.data||[],symptoms=symptomResult.data||[];
+  const name=profileResult.data?.full_name||currentUser.user_metadata?.full_name||"Member";
+  const cycleLength=Number(settingsResult.data?.average_cycle_length)||averageCycleLength;
+  const periodLength=Number(settingsResult.data?.average_period_length)||averagePeriodLength;
+  const {jsPDF}=window.jspdf,doc=new jsPDF();
+  const pageWidth=doc.internal.pageSize.getWidth(),pageHeight=doc.internal.pageSize.getHeight();
+  let y=20;
+
+  function ensureSpace(height=10){
+   if(y+height>pageHeight-20){doc.addPage();y=20;}
+  }
+  function addHeading(title){
+   ensureSpace(20);y+=4;doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(123,23,73);
+   doc.text(title,15,y);y+=7;doc.setDrawColor(241,220,229);doc.line(15,y,pageWidth-15,y);y+=8;
+  }
+  function addText(value,{size=10,bold=false,indent=0}={}){
+   doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);doc.setTextColor(65,35,51);
+   const lines=doc.splitTextToSize(String(value??""),pageWidth-30-indent);
+   const lineHeight=size*0.48+2;ensureSpace(lines.length*lineHeight+3);
+   doc.text(lines,15+indent,y);y+=lines.length*lineHeight+3;
+  }
+
+  doc.setFont("helvetica","bold");doc.setFontSize(21);doc.setTextColor(123,23,73);doc.text("WOMEN NUTRIVA",15,y);y+=9;
+  doc.setFont("helvetica","normal");doc.setFontSize(15);doc.setTextColor(65,21,45);doc.text("Menstrual Health Report",15,y);y+=9;
+  doc.setFontSize(9);doc.setTextColor(130,103,121);doc.text("Generated on: "+new Date().toLocaleString(),15,y);y+=12;
+
+  addHeading("1. Member Information");
+  addText("Name: "+name);
+  addText("Report generated: "+new Date().toLocaleString());
+
+  addHeading("2. Cycle Settings");
+  addText("Usual cycle length: "+cycleLength+" days");
+  addText("Usual period duration: "+periodLength+" days");
+
+  addHeading("3. Recorded Period History");
+  if(!periods.length)addText("No period records have been saved.");
+  periods.forEach((item,index)=>{
+   addText("Record "+(index+1),{bold:true});
+   addText("Start date: "+formatDate(item.start_date),{indent:4});
+   addText("End date: "+(item.end_date?formatDate(item.end_date):"Not recorded"),{indent:4});
+   if(item.end_date){
+    const duration=Math.round((parseLocalDate(item.end_date)-parseLocalDate(item.start_date))/86400000)+1;
+    addText("Recorded duration: "+duration+" days",{indent:4});
+   }
+   if(item.notes)addText("Notes: "+item.notes,{indent:4});
+   y+=2;
+  });
+
+  addHeading("4. Recorded Cycle Lengths");
+  const sortedPeriods=periods.filter(p=>p.start_date).slice().sort((a,b)=>a.start_date.localeCompare(b.start_date));
+  const lengths=[];
+  for(let i=1;i<sortedPeriods.length;i++){
+   const days=Math.round((parseLocalDate(sortedPeriods[i].start_date)-parseLocalDate(sortedPeriods[i-1].start_date))/86400000);
+   if(days>0)lengths.push(days);
+  }
+  if(lengths.length){
+   addText("Average recorded cycle length: "+(lengths.reduce((a,b)=>a+b,0)/lengths.length).toFixed(1)+" days");
+   addText("Individual cycle lengths: "+lengths.join(", ")+" days");
+  }else addText("At least two recorded period start dates are needed to calculate cycle lengths.");
+
+  addHeading("5. Recorded Symptoms");
+  if(!symptoms.length)addText("No symptom records have been saved.");
+  symptoms.forEach((item,index)=>{
+   addText((index+1)+". "+item.symptom,{bold:true});
+   addText("Date: "+formatDate(item.logged_on),{indent:4});
+   addText("Severity: "+item.severity+"/5",{indent:4});
+   if(item.notes)addText("Notes: "+item.notes,{indent:4});
+   y+=2;
+  });
+
+  addHeading("6. Cycle Estimates");
+  const prediction=getPrediction(periods);
+  if(prediction?.futureStart){
+   addText("Estimated next period: "+formatDate(localDateString(prediction.futureStart)));
+   addText("Estimated fertile window: "+formatDate(localDateString(prediction.fertileStart))+" to "+formatDate(localDateString(prediction.fertileEnd)));
+   addText("Estimated ovulation: "+formatDate(localDateString(prediction.ovulation)));
+  }else addText("Cycle estimates are unavailable because there is insufficient period history or the latest recorded date needs checking.");
+
+  addHeading("7. Important Information");
+  addText("This report summarizes information recorded by the member. Cycle predictions, fertile-window dates and ovulation dates are estimates and may differ from actual biological events.");
+  addText("This report is not a medical diagnosis or a substitute for professional medical advice. Please share it with a qualified healthcare professional for interpretation.");
+
+  const pageCount=doc.internal.getNumberOfPages();
+  for(let page=1;page<=pageCount;page++){
+   doc.setPage(page);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(150,125,140);
+   doc.text("Women Nutriva | Confidential personal health report",15,pageHeight-10);
+   doc.text("Page "+page+" of "+pageCount,pageWidth-15,pageHeight-10,{align:"right"});
+  }
+  const safeName=name.normalize("NFKD").replace(/[^a-z0-9_-]/gi,"_").replace(/_+/g,"_").slice(0,60)||"Member";
+  doc.save("Women_Nutriva_Cycle_Report_"+safeName+".pdf");
+  showMessage("reportMessage","Your PDF report has been generated successfully.","success");
+ }catch(error){
+  console.error("PDF report error:",error);
+  showMessage("reportMessage","Unable to generate the report. "+(error.message||"Please try again."),"error");
+ }finally{
+  button.disabled=false;button.textContent="↓ Download PDF Report";
  }
-
- const {error}=await supabaseClient.from("cycle_settings").upsert({
-  user_id:currentUser.id,
-  average_cycle_length:cycle,
-  average_period_length:duration,
-  updated_at:new Date().toISOString()
- },{onConflict:"user_id"});
-
- if(error){
-  showMessage("settingsMessage",error.message,"error");
-  return;
- }
-
- averageCycleLength=cycle;
- averagePeriodLength=duration;
-
- showMessage("settingsMessage","Cycle settings saved.","success");
- await loadDashboard();
 });
 
 /* Sign out */
 $("logoutBtn").addEventListener("click",async()=>{
  const {error}=await supabaseClient.auth.signOut();
-
- if(error){
-  alert("Unable to sign out. Please try again.");
-  return;
- }
-
+ if(error){alert("Unable to sign out. Please try again.");return;}
  window.location.replace("auth.html");
 });
 
