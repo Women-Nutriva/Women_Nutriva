@@ -124,7 +124,7 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
   <label for="profileWeight">Weight (kg)</label><input id="profileWeight" type="number" min="10" max="300" step="0.1" placeholder="e.g. 60">
   <label for="profileBmi">BMI</label><input id="profileBmi" type="text" readonly placeholder="Calculated automatically">
   <label for="profileBmiStatus">BMI category</label><input id="profileBmiStatus" type="text" readonly placeholder="Your BMI category will appear here">
-  <p class="muted" style="margin-top:8px;line-height:1.5">For adults aged 20 and above, BMI categories are: underweight (below 18.5), healthy weight (18.5–24.9), overweight (25–29.9), and obesity (30 or above). For girls under 20, BMI must be interpreted using girls’ age-specific BMI-for-age percentiles. BMI is a screening measure, not a diagnosis.</p>
+  <p class="muted" style="margin-top:8px;line-height:1.5">For adults aged 20 and above, BMI categories are: underweight (below 18.5), healthy weight (18.5–24.9), overweight (25–29.9), and obesity (30 or above). For girls aged 5–19, BMI is interpreted using WHO 2007 girls’ BMI-for-age z-score reference values; values between annual reference points are linearly interpolated. Under 5 requires a separate growth standard. BMI is a screening measure, not a diagnosis.</p>
   <button class="action" type="submit">Save Profile</button>
  </form>
  <div id="profileMessage" class="message"></div>
@@ -365,23 +365,52 @@ $("prevMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMont
 $("nextMonth").addEventListener("click",()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar(savedPeriods);});
 
 /* Profile */
-function calculateAge(dob){
+function calculateAgeDetails(dob){
  if(!dob)return null;
  const birth=parseLocalDate(dob),today=new Date();
- if(birth>today)return null;
- let age=today.getFullYear()-birth.getFullYear();
- if(today.getMonth()<birth.getMonth()||(today.getMonth()===birth.getMonth()&&today.getDate()<birth.getDate()))age--;
- return age;
+ if(!birth||birth>today)return null;
+ let years=today.getFullYear()-birth.getFullYear();
+ let months=today.getMonth()-birth.getMonth();
+ if(today.getDate()<birth.getDate())months--;
+ if(months<0){years--;months+=12;}
+ return {years,months,totalMonths:years*12+months};
 }
+function calculateAge(dob){const a=calculateAgeDetails(dob);return a?a.years:null;}
 function calculateBmi(heightCm,weightKg){
  const h=Number(heightCm),w=Number(weightKg);
  if(!heightCm||!weightKg||!Number.isFinite(h)||!Number.isFinite(w)||h<=0||w<=0)return null;
  return w/((h/100)**2);
 }
-function getBmiCategory(bmi,age){
+// WHO 2007 BMI-for-age reference for girls, 5–19 years. Monthly values
+// are interpolated between the official annual-month reference points.
+const whoGirlsBmiAnchors=[
+ [61,11.8,12.7,13.9,15.2,16.9,18.9,21.3],[72,11.7,12.7,13.9,15.3,17.0,19.2,22.1],
+ [84,11.8,12.7,13.9,15.4,17.3,19.8,23.3],[96,11.9,12.9,14.1,15.7,17.7,20.6,24.8],
+ [108,12.1,13.1,14.4,16.1,18.3,21.5,26.5],[120,12.4,13.5,14.8,16.6,19.0,22.6,28.4],
+ [132,12.7,13.9,15.3,17.2,19.9,23.7,30.2],[144,13.2,14.4,16.0,18.0,20.8,25.0,31.9],
+ [156,13.6,14.9,16.6,18.8,21.8,26.2,33.4],[168,14.0,15.4,17.2,19.6,22.7,27.3,34.7],
+ [180,14.4,15.9,17.8,20.2,23.5,28.2,35.5],[192,14.6,16.2,18.2,20.7,24.1,28.9,36.1],
+ [204,14.7,16.4,18.4,21.0,24.5,29.3,36.3],[216,14.7,16.4,18.6,21.3,24.8,29.5,36.3],
+ [228,14.7,16.5,18.7,21.4,25.0,29.7,36.2]
+];
+function getGirlsBmiReference(totalMonths){
+ if(totalMonths<61)return null;
+ totalMonths=Math.min(totalMonths,228);
+ let i=0;while(i<whoGirlsBmiAnchors.length-2&&whoGirlsBmiAnchors[i+1][0]<totalMonths)i++;
+ const a=whoGirlsBmiAnchors[i],b=whoGirlsBmiAnchors[i+1],t=(totalMonths-a[0])/(b[0]-a[0]);
+ return a.slice(1).map((v,j)=>v+(b[j+1]-v)*t);
+}
+function getBmiCategory(bmi,dob){
  if(bmi===null)return "";
- if(age===null)return "Enter date of birth for interpretation";
- if(age<20)return "Girls’ BMI-for-age percentile assessment needed";
+ const age=calculateAgeDetails(dob);
+ if(!age)return "Enter date of birth for interpretation";
+ if(age.years<20){
+  const ref=getGirlsBmiReference(age.totalMonths);
+  if(!ref)return age.years<5?"Under-5 growth assessment required":"WHO girls’ BMI-for-age reference unavailable";
+  if(bmi<ref[1])return bmi<ref[0]?"Severe thinness (below −3 SD)":"Thinness (below −2 SD)";
+  if(bmi>ref[5])return bmi>ref[6]?"Obesity (above +2 SD)":"Overweight (above +1 SD)";
+  return "Healthy range (−2 SD to +1 SD)";
+ }
  if(bmi<18.5)return "Underweight";
  if(bmi<25)return "Healthy weight";
  if(bmi<30)return "Overweight";
@@ -393,7 +422,7 @@ function updateProfileCalculations(){
  const dob=$("profileDob").value,age=calculateAge(dob),bmi=calculateBmi($("profileHeight").value,$("profileWeight").value);
  $("profileAge").value=age===null?(dob?"Please enter a valid date":""):age+" years";
  $("profileBmi").value=bmi===null?"":bmi.toFixed(1);
- $("profileBmiStatus").value=getBmiCategory(bmi,age);
+ $("profileBmiStatus").value=getBmiCategory(bmi,dob);
 }
 $("profileDob").max=localDateString();
 ["profileDob","profileHeight","profileWeight"].forEach(id=>$(id).addEventListener("input",updateProfileCalculations));
@@ -519,8 +548,8 @@ $("exportReportBtn").addEventListener("click",async()=>{
   addText("Height: "+(height?height+" cm":"Not provided"));
   addText("Weight: "+(weight?weight+" kg":"Not provided"));
   addText("BMI: "+(bmi===null?"Not available":bmi.toFixed(1)));
-  addText("BMI category: "+(bmi===null?"Not available":getBmiCategory(bmi,age)));
-  addText("BMI interpretation note: Adult BMI categories are intended for ages 20 and above and apply regardless of sex. For girls under 20, BMI must be interpreted using girls’ age-specific BMI-for-age percentiles. BMI is a screening measure, not a diagnosis.",{size:9});
+  addText("BMI category: "+(bmi===null?"Not available":getBmiCategory(bmi,dob)));
+  addText("BMI interpretation note: Adult BMI categories are intended for ages 20 and above and apply regardless of sex. For girls aged 5–19, BMI is interpreted using WHO 2007 girls’ BMI-for-age z-score reference values; values between annual reference points are linearly interpolated. Under 5 requires a separate growth standard. BMI is a screening measure, not a diagnosis.",{size:9});
   addText("Report generated: "+new Date().toLocaleString());
 
   addHeading("2. Cycle Settings");
