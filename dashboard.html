@@ -655,7 +655,52 @@ $("exportReportBtn").addEventListener("click",async()=>{
    y+=2;
   });
 
-  addHeading("4. Recorded Cycle Lengths");
+  addHeading("4. Monthly Period Duration (Last 6 Months)");
+  const durationMonths=[];
+  const reportToday=new Date();
+  for(let i=5;i>=0;i--){
+   const monthDate=new Date(reportToday.getFullYear(),reportToday.getMonth()-i,1);
+   durationMonths.push({
+    key:monthDate.getFullYear()+"-"+String(monthDate.getMonth()+1).padStart(2,"0"),
+    label:monthDate.toLocaleDateString(undefined,{month:"short",year:"2-digit"}),
+    durations:[]
+   });
+  }
+  periods.forEach(item=>{
+   if(!item.start_date||!item.end_date)return;
+   const start=parseLocalDate(item.start_date),end=parseLocalDate(item.end_date);
+   if(end<start)return;
+   const month=durationMonths.find(m=>m.key===item.start_date.slice(0,7));
+   if(month)month.durations.push(Math.round((end-start)/86400000)+1);
+  });
+  const durationValues=durationMonths.flatMap(m=>m.durations);
+  if(!durationValues.length){
+   addText("No completed period records are available for the last six months. The graph will appear after period start and end dates are recorded.");
+  }else{
+   ensureSpace(82);
+   const chartLeft=22,chartRight=pageWidth-18,chartTop=y+5,chartBottom=chartTop+48;
+   const chartHeight=43,maxDuration=Math.max(5,...durationValues),slotWidth=(chartRight-chartLeft)/6,barWidth=Math.min(15,slotWidth*0.42);
+   doc.setDrawColor(225,205,216);doc.setLineWidth(0.3);doc.line(chartLeft,chartBottom,chartRight,chartBottom);
+   durationMonths.forEach((month,index)=>{
+    const value=month.durations.length?month.durations.reduce((a,b)=>a+b,0)/month.durations.length:null;
+    const center=chartLeft+slotWidth*(index+0.5);
+    if(value!==null){
+     const barHeight=Math.max(1.5,(value/maxDuration)*chartHeight);
+     doc.setFillColor(190,75,121);
+     doc.roundedRect(center-barWidth/2,chartBottom-barHeight,barWidth,barHeight,1.2,1.2,"F");
+     doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(123,23,73);
+     doc.text((Number.isInteger(value)?String(value):value.toFixed(1))+"d",center,chartBottom-barHeight-3,{align:"center"});
+    }else{
+     doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(160,140,151);doc.text("—",center,chartBottom-3,{align:"center"});
+    }
+    doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(100,75,89);
+    doc.text(month.label,center,chartBottom+8,{align:"center"});
+   });
+   y=chartBottom+17;
+   addText("Duration is calculated inclusively from recorded start and end dates. If multiple completed periods start in one month, the graph shows their average. Months without completed records are left blank.",{size:8});
+  }
+
+  addHeading("5. Recorded Cycle Lengths");
   const sortedPeriods=periods.filter(p=>p.start_date).slice().sort((a,b)=>a.start_date.localeCompare(b.start_date));
   const lengths=[];
   for(let i=1;i<sortedPeriods.length;i++){
@@ -667,7 +712,7 @@ $("exportReportBtn").addEventListener("click",async()=>{
    addText("Individual cycle lengths: "+lengths.join(", ")+" days");
   }else addText("At least two recorded period start dates are needed to calculate cycle lengths.");
 
-  addHeading("5. Recorded Symptoms");
+  addHeading("6. Recorded Symptoms");
   if(!symptoms.length)addText("No symptom records have been saved.");
   symptoms.forEach((item,index)=>{
    addText((index+1)+". "+item.symptom,{bold:true});
@@ -677,7 +722,7 @@ $("exportReportBtn").addEventListener("click",async()=>{
    y+=2;
   });
 
-  addHeading("6. Cycle Estimates");
+  addHeading("7. Cycle Estimates");
   const prediction=getPrediction(periods);
   if(prediction?.futureStart){
    addText("Estimated next period: "+formatDate(localDateString(prediction.futureStart)));
@@ -685,7 +730,7 @@ $("exportReportBtn").addEventListener("click",async()=>{
    addText("Estimated ovulation: "+formatDate(localDateString(prediction.ovulation)));
   }else addText("Cycle estimates are unavailable because there is insufficient period history or the latest recorded date needs checking.");
 
-  addHeading("7. Important Information");
+  addHeading("8. Important Information");
   addText("This report summarizes information recorded by the member. Cycle predictions, fertile-window dates and ovulation dates are estimates and may differ from actual biological events.");
   addText("This report is not a medical diagnosis or a substitute for professional medical advice. Please share it with a qualified healthcare professional for interpretation.");
 
