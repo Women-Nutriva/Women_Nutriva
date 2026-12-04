@@ -500,7 +500,16 @@ $("exportReportBtn").addEventListener("click",async()=>{
   }catch(logoError){console.warn("Women Nutriva logo was not added to the PDF:",logoError);}
   doc.setFont("helvetica","bold");doc.setFontSize(21);doc.setTextColor(123,23,73);doc.text("WOMEN NUTRIVA",48,20);
   doc.setFont("helvetica","normal");doc.setFontSize(15);doc.setTextColor(65,21,45);doc.text("Menstrual Health Report",48,29);
-  doc.setFontSize(9);doc.setTextColor(130,103,121);doc.text("Generated on: "+new Date().toLocaleString(),48,36);y=48;
+  doc.setFontSize(9);doc.setTextColor(130,103,121);doc.text("Generated on: "+new Date().toLocaleString(),48,36);
+  // Compact contact details aligned to the right of the logo and brand title.
+  doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(90,65,79);
+  doc.text("womencurenutriva@gmail.com",pageWidth-15,17,{align:"right"});
+  // Small Instagram camera glyph followed by the account name.
+  const igX=pageWidth-15-40,igY=23;
+  doc.setDrawColor(123,23,73);doc.setLineWidth(0.55);doc.roundedRect(igX,igY-3.1,5.5,5.5,1,1,"S");
+  doc.circle(igX+2.75,igY-0.35,1.15,"S");doc.circle(igX+4.25,igY-1.85,0.35,"F");
+  doc.setTextColor(90,65,79);doc.text("@women.nutriva",pageWidth-15,igY+1,{align:"right"});
+  y=48;
 
   addHeading("1. Member Information");
   addText("Name: "+name);
@@ -569,11 +578,6 @@ $("exportReportBtn").addEventListener("click",async()=>{
   addHeading("7. Important Information");
   addText("This report summarizes information recorded by the member. Cycle predictions, fertile-window dates and ovulation dates are estimates and may differ from actual biological events.");
   addText("This report is not a medical diagnosis or a substitute for professional medical advice. Please share it with a qualified healthcare professional for interpretation.");
-
-  addHeading("8. Contact Women Nutriva");
-  addText("Email: womencurenutriva@gmail.com");
-  addText("Instagram: @women.nutriva");
-  addText("https://www.instagram.com/women.nutriva/",{size:9});
 
   const pageCount=doc.internal.getNumberOfPages();
   for(let page=1;page<=pageCount;page++){
