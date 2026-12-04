@@ -643,6 +643,35 @@ section {
     .contact-box, .account-box { padding: 32px 25px; }
 }
 
+
+/* FEEDBACK & SUGGESTIONS */
+.feedback-section {
+    background: linear-gradient(135deg, #fff8fb, #f9e8ef);
+    text-align: center;
+}
+.feedback-panel {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 48px 35px;
+    background: #fff;
+    border: 1px solid #efd8e2;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(90,30,55,0.06);
+}
+.feedback-panel h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: clamp(30px, 3vw, 38px);
+    margin: 12px 0 14px;
+}
+.feedback-panel p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: var(--muted);
+}
+.feedback-panel .btn { margin: 0; }
+@media (max-width: 600px) { .feedback-panel { padding: 35px 22px; } }
+
 /* FOOTER */
 
 footer {
@@ -824,6 +853,7 @@ footer p {
         <a href="learn.html">Learn &amp; Understand</a>
         <a href="auth.html" class="nav-tracker">Track Period</a>
         <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="nav-appointment">Book an Appointment</a>
+        <a href="#feedback">Feedback</a>
         <a href="#contact">Contact Us</a>
     </div>
 
@@ -1150,6 +1180,19 @@ footer p {
 
     </div>
 
+</div>
+</section>
+
+
+<!-- FEEDBACK & SUGGESTIONS -->
+<section class="feedback-section" id="feedback">
+<div class="container">
+    <div class="feedback-panel">
+        <div class="eyebrow">Your Voice Matters</div>
+        <h2>Help Us Grow with You. 🌸</h2>
+        <p>Have an idea, suggestion, or feedback about Women Nutriva? We'd love to hear from you. Your thoughts help us make this space more helpful and supportive for women.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDcwOqpr1P29AeQOq5Ou2CpJP6lSnn0hZgZ2RPKPu6heNvZw/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Share Your Feedback →</a>
+    </div>
 </div>
 </section>
 
