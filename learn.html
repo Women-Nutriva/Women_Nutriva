@@ -101,6 +101,19 @@ section{padding:48px 0}
 .remember-panel{max-width:780px;padding:30px 28px}
 @media(max-width:700px){.container{padding-left:18px;padding-right:18px}.hero{padding:48px 0 38px}section{padding:34px 0}.learn-figure{max-width:94%;padding:8px}.learn-figure img{max-height:245px}#pcod .learn-figure{max-width:330px}#pcod .learn-figure img{max-height:180px}.anatomy-section .learn-figure img{max-height:235px}}
 
+
+/* Header repair: keep the brand and every navigation item inside the viewport */
+header .container{max-width:none;width:100%;padding-left:clamp(18px,4vw,72px);padding-right:clamp(18px,4vw,72px)}
+header nav{width:100%;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.8vw,30px)}
+header .brand{margin-right:0;gap:12px;font-size:clamp(22px,1.65vw,30px);flex:0 0 auto}
+header .brand img{width:76px;height:76px;flex:0 0 76px}
+header .nav-links{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,.9vw,17px);font-size:clamp(11px,.82vw,15px)}
+header .nav-links a{flex:0 0 auto;white-space:nowrap}
+header .nav-links .nav-cta{padding:10px 15px}
+header .nav-links .nav-appointment{padding:12px 18px}
+@media(max-width:1100px) and (min-width:701px){header .container{padding-left:20px;padding-right:20px}header nav{min-height:86px;gap:12px}header .brand{font-size:21px;gap:8px}header .brand img{width:60px;height:60px;flex-basis:60px}header .nav-links{gap:8px;font-size:10px}header .nav-links .nav-cta,header .nav-links .nav-appointment{padding:8px 10px}}
+@media(max-width:850px){header nav{min-height:76px}header .brand{font-size:20px}header .brand img{width:56px;height:56px;flex-basis:56px}header .menu-btn{display:block}header .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#fff;padding:22px;flex-direction:column;align-items:stretch;gap:15px;box-shadow:0 10px 15px #00000012;font-size:15px}header .nav-links.active{display:flex}header .nav-links a{white-space:normal}}
+
 </style>
 </head>
 <body>
