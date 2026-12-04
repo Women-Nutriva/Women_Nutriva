@@ -8,11 +8,18 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:#fff8f9;color:#40152d}
-header{background:white;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1dce5}
-.brand{display:flex;align-items:center;gap:12px}
+header{background:white;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #f1dce5;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;border:2px solid #f1cbdc;padding:4px;background:#fff}
 .brand h1{font-family:'Playfair Display',serif;font-size:23px}
-.logout{background:#7b1749;color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}
+.nav-area{display:flex;align-items:center;gap:16px}
+.nav-links{display:flex;align-items:center;gap:clamp(9px,1.5vw,20px);flex-wrap:wrap}
+.nav-links a{color:#684052;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.nav-links a:hover{color:#b33b69}
+.nav-links .nav-highlight{background:#7b1749;color:white;padding:10px 13px;border-radius:9px}
+.nav-links .nav-appointment{border:1px solid #dca9bf;color:#7b1749;padding:9px 12px;border-radius:9px}
+.menu-btn{display:none;background:#fff2f6;border:1px solid #f1dce5;color:#7b1749;border-radius:9px;padding:8px 12px;font-size:20px;cursor:pointer}
+.logout{background:#7b1749;color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .container{max-width:1100px;margin:35px auto;padding:0 20px}
 .welcome h2{font-family:'Playfair Display',serif;font-size:32px}
 .welcome p{color:#876779;margin-top:7px}
@@ -57,6 +64,16 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
 .report-preview{background:#fff2f6;padding:16px;border-radius:12px;margin-top:15px}
 .report-preview strong{color:#7b1749}
 .report-preview ul{margin:10px 0 0 20px;color:#765b6a;font-size:13px;line-height:2}
+@media(max-width:1050px){header{align-items:flex-start}.nav-links{gap:9px}.nav-links a{font-size:12px}}
+@media(max-width:820px){
+ header{align-items:center;flex-wrap:wrap}
+ .nav-area{margin-left:auto;gap:9px}
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:18px 22px 22px;box-shadow:0 10px 18px #40152d14;flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.active{display:flex}
+ .nav-links a{font-size:14px;padding:12px 8px;border-bottom:1px solid #f6e8ee}
+ .nav-links .nav-highlight,.nav-links .nav-appointment{margin-top:8px;text-align:center}
+}
 @media(max-width:700px){
  .grid{grid-template-columns:1fr}
  .welcome h2{font-size:27px}
@@ -77,7 +94,20 @@ footer{text-align:center;color:#987f8c;font-size:12px;padding:35px 15px}
   <img src="women-nutriva-logo.webp" alt="Women Nutriva Logo">
   <h1>Women Nutriva</h1>
  </div>
- <button class="logout" id="logoutBtn">Sign Out</button>
+ <div class="nav-area">
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+   <a href="index.html">Home</a>
+   <a href="index.html#about">About</a>
+   <a href="index.html#support">Support</a>
+   <a href="index.html#approach">Our Approach</a>
+   <a href="learn.html">Learn &amp; Understand</a>
+   <a href="dashboard.html" class="nav-highlight" aria-current="page">Track Period</a>
+   <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="nav-appointment">Book an Appointment</a>
+   <a href="index.html#contact">Contact</a>
+  </nav>
+  <button class="logout" id="logoutBtn">Sign Out</button>
+ </div>
 </header>
 
 <main class="container">
@@ -620,6 +650,19 @@ $("exportReportBtn").addEventListener("click",async()=>{
   button.disabled=false;button.textContent="↓ Download PDF Report";
  }
 });
+
+/* Mobile navigation */
+const menuBtn=$("menuBtn"),navLinks=$("navLinks");
+menuBtn.addEventListener("click",()=>{
+ const isOpen=navLinks.classList.toggle("active");
+ menuBtn.setAttribute("aria-expanded",String(isOpen));
+ menuBtn.setAttribute("aria-label",isOpen?"Close navigation":"Open navigation");
+ menuBtn.textContent=isOpen?"×":"☰";
+});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+ navLinks.classList.remove("active");menuBtn.setAttribute("aria-expanded","false");
+ menuBtn.setAttribute("aria-label","Open navigation");menuBtn.textContent="☰";
+}));
 
 /* Sign out */
 $("logoutBtn").addEventListener("click",async()=>{
