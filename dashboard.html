@@ -480,9 +480,27 @@ $("exportReportBtn").addEventListener("click",async()=>{
    doc.text(lines,15+indent,y);y+=lines.length*lineHeight+3;
   }
 
-  doc.setFont("helvetica","bold");doc.setFontSize(21);doc.setTextColor(123,23,73);doc.text("WOMEN NUTRIVA",15,y);y+=9;
-  doc.setFont("helvetica","normal");doc.setFontSize(15);doc.setTextColor(65,21,45);doc.text("Menstrual Health Report",15,y);y+=9;
-  doc.setFontSize(9);doc.setTextColor(130,103,121);doc.text("Generated on: "+new Date().toLocaleString(),15,y);y+=12;
+  // Branded report header: circular logo with a fine burgundy frame.
+  try{
+   const logoUrl="https://women-nutriva.github.io/Women_Nutriva/women-nutriva-logo.webp";
+   const logoImage=await new Promise((resolve,reject)=>{
+    const image=new Image();image.crossOrigin="anonymous";
+    image.onload=()=>resolve(image);image.onerror=()=>reject(new Error("Logo could not be loaded"));
+    image.src=logoUrl;
+   });
+   const logoCanvas=document.createElement("canvas");logoCanvas.width=300;logoCanvas.height=300;
+   const ctx=logoCanvas.getContext("2d");
+   ctx.save();ctx.beginPath();ctx.arc(150,150,145,0,Math.PI*2);ctx.clip();
+   const side=Math.min(logoImage.naturalWidth,logoImage.naturalHeight);
+   const sx=(logoImage.naturalWidth-side)/2,sy=(logoImage.naturalHeight-side)/2;
+   ctx.drawImage(logoImage,sx,sy,side,side,0,0,300,300);ctx.restore();
+   const logoData=logoCanvas.toDataURL("image/png");
+   doc.addImage(logoData,"PNG",15,10,27,27);
+   doc.setDrawColor(123,23,73);doc.setLineWidth(0.8);doc.circle(28.5,23.5,13.8,"S");
+  }catch(logoError){console.warn("Women Nutriva logo was not added to the PDF:",logoError);}
+  doc.setFont("helvetica","bold");doc.setFontSize(21);doc.setTextColor(123,23,73);doc.text("WOMEN NUTRIVA",48,20);
+  doc.setFont("helvetica","normal");doc.setFontSize(15);doc.setTextColor(65,21,45);doc.text("Menstrual Health Report",48,29);
+  doc.setFontSize(9);doc.setTextColor(130,103,121);doc.text("Generated on: "+new Date().toLocaleString(),48,36);y=48;
 
   addHeading("1. Member Information");
   addText("Name: "+name);
@@ -551,6 +569,11 @@ $("exportReportBtn").addEventListener("click",async()=>{
   addHeading("7. Important Information");
   addText("This report summarizes information recorded by the member. Cycle predictions, fertile-window dates and ovulation dates are estimates and may differ from actual biological events.");
   addText("This report is not a medical diagnosis or a substitute for professional medical advice. Please share it with a qualified healthcare professional for interpretation.");
+
+  addHeading("8. Contact Women Nutriva");
+  addText("Email: womencurenutriva@gmail.com");
+  addText("Instagram: @women.nutriva");
+  addText("https://www.instagram.com/women.nutriva/",{size:9});
 
   const pageCount=doc.internal.getNumberOfPages();
   for(let page=1;page<=pageCount;page++){
