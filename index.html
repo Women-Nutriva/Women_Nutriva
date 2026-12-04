@@ -143,92 +143,118 @@ nav {
     cursor: pointer;
 }
 
-/* HERO */
-
+/* HERO — editorial wellness layout */
 .hero {
-    background:
-        radial-gradient(circle at 85% 20%, #ffe0eb 0, transparent 35%),
-        linear-gradient(135deg, #fff5f8, #fffaf4);
-    padding: 100px 0 90px;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 6vw, 82px) 0;
+    background: linear-gradient(115deg, #fff9fa 0%, #fff4f7 48%, #f9edf5 100%);
 }
-
+.hero .container { max-width: 1380px; }
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+}
 .hero-content {
-    max-width: 850px;
-    text-align: center;
-    margin: auto;
+    max-width: 620px;
+    text-align: left;
+    margin: 0;
+    padding: 10px 0 18px;
 }
-
 .eyebrow {
     color: var(--pink);
     text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
+    letter-spacing: 2.6px;
+    font-size: 11px;
     font-weight: 700;
     margin-bottom: 20px;
 }
-
 .hero h1 {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(40px, 6vw, 68px);
-    line-height: 1.18;
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -.8px;
     color: var(--dark-pink);
-    margin-bottom: 25px;
+    margin-bottom: 23px;
 }
-
-.hero h1 span {
-    color: var(--pink);
-}
-
+.hero h1 span { color: var(--pink); }
 .hero p {
-    max-width: 680px;
-    margin: auto;
+    max-width: 570px;
+    margin: 0;
     color: var(--muted);
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.85;
 }
-
 .buttons {
-    margin-top: 35px;
+    margin-top: 31px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 13px;
 }
-
 .btn {
     display: inline-block;
-    padding: 14px 27px;
+    padding: 14px 25px;
     border-radius: 35px;
     font-weight: 700;
     font-size: 14px;
-    transition: 0.3s;
+    transition: .3s;
 }
-
 .btn-primary {
     background: var(--pink);
     color: white;
-    box-shadow: 0 8px 22px rgba(189,40,109,0.18);
+    box-shadow: 0 8px 22px rgba(189,40,109,.18);
 }
-
-.btn-primary:hover {
-    background: var(--dark-pink);
-    transform: translateY(-3px);
-}
-
-.btn-secondary {
-    border: 1px solid var(--gold);
-    color: var(--dark-pink);
-    background: white;
-}
-
-.btn-secondary:hover {
-    background: var(--light-pink);
-}
-
+.btn-primary:hover { background: var(--dark-pink); transform: translateY(-3px); }
+.btn-secondary { border: 1px solid var(--gold); color: var(--dark-pink); background: rgba(255,255,255,.82); }
+.btn-secondary:hover { background: var(--light-pink); }
 .hero-note {
-    margin-top: 45px;
-    color: var(--gold);
-    font-size: 14px;
+    margin-top: 27px;
+    color: #9a7b54;
+    font-size: 13px;
     font-weight: 600;
+    letter-spacing: .2px;
+}
+.hero-visual {
+    position: relative;
+    min-width: 0;
+    border-radius: 34px 8px 34px 8px;
+    overflow: hidden;
+    background: #f8e7ef;
+    box-shadow: 0 24px 65px rgba(105, 35, 72, .13);
+    isolation: isolate;
+}
+.hero-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: inherit;
+    pointer-events: none;
+}
+.hero-visual img {
+    display: block;
+    width: 100%;
+    height: clamp(390px, 39vw, 540px);
+    object-fit: cover;
+    object-position: 72% center;
+}
+@media (max-width: 900px) {
+    .hero-layout { grid-template-columns: 1fr 1fr; gap: 25px; }
+    .hero h1 { font-size: clamp(36px, 5vw, 48px); }
+    .hero-visual img { height: 410px; }
+}
+@media (max-width: 680px) {
+    .hero { padding: 42px 0 48px; }
+    .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+    .hero-content { max-width: 100%; padding: 0; }
+    .hero h1 { font-size: clamp(39px, 10vw, 50px); }
+    .hero p { font-size: 15px; }
+    .buttons { justify-content: flex-start; }
+    .hero-visual { border-radius: 24px 6px 24px 6px; }
+    .hero-visual img { height: auto; aspect-ratio: 1.35 / 1; object-position: 72% center; }
 }
 
 /* INTRO */
@@ -867,40 +893,25 @@ footer p {
 
 <section class="hero" id="home">
 <div class="container">
-<div class="hero-content">
-
-    <div class="eyebrow">
-        A Supportive Space for Women's Wellness
-    </div>
-
-    <h1>
-        Your Health Journey Deserves
-        <span>Care & Understanding.</span>
-    </h1>
-
+<div class="hero-layout">
+  <div class="hero-content">
+    <div class="eyebrow">A Supportive Space for Women's Wellness</div>
+    <h1>Your Health Journey Deserves <span>Care &amp; Understanding.</span></h1>
     <p>
-        Personalised nutrition guidance and diet plans
-        for women navigating PCOD and PMOS, formerly
-        known as PCOS — with practical lifestyle support
-        shaped around individual needs.
+      Personalised nutrition guidance and diet plans
+      for women navigating PCOD and PMOS, formerly
+      known as PCOS — with practical lifestyle support
+      shaped around individual needs.
     </p>
-
     <div class="buttons">
-
-        <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Book a Consultation →
-        </a>
-
-        <a href="#about" class="btn btn-secondary">
-            Discover Our Story
-        </a>
-
+      <a href="https://forms.gle/ygW3yG9pnqDZ6opk9" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book a Consultation →</a>
+      <a href="#about" class="btn btn-secondary">Discover Our Story</a>
     </div>
-
-    <div class="hero-note">
-        ✦ Every woman deserves individual care ✦
-    </div>
-
+    <div class="hero-note">✦ Every woman deserves individual care ✦</div>
+  </div>
+  <div class="hero-visual">
+    <img src="poster.webp" alt="A calm, confident woman representing women's wellness and self-care" fetchpriority="high">
+  </div>
 </div>
 </div>
 </section>
