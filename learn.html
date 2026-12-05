@@ -114,6 +114,56 @@ header .nav-links .nav-appointment{padding:12px 18px}
 @media(max-width:1100px) and (min-width:701px){header .container{padding-left:20px;padding-right:20px}header nav{min-height:86px;gap:12px}header .brand{font-size:21px;gap:8px}header .brand img{width:60px;height:60px;flex-basis:60px}header .nav-links{gap:8px;font-size:10px}header .nav-links .nav-cta,header .nav-links .nav-appointment{padding:8px 10px}}
 @media(max-width:850px){header nav{min-height:76px}header .brand{font-size:20px}header .brand img{width:56px;height:56px;flex-basis:56px}header .menu-btn{display:block}header .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:#fff;padding:22px;flex-direction:column;align-items:stretch;gap:15px;box-shadow:0 10px 15px #00000012;font-size:15px}header .nav-links.active{display:flex}header .nav-links a{white-space:normal}}
 
+
+/* Elegant reveal motion for the Learn page */
+.learn-hero .eyebrow,
+.learn-hero h1 .hero-line,
+.learn-hero p,
+.learn-reveal {
+  opacity: 1;
+  transform: none;
+}
+.learn-hero.is-animating .eyebrow {
+  animation: learnFadeUp .7s ease both;
+}
+.learn-hero.is-animating h1 .hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .06em;
+  animation: learnTextReveal .9s cubic-bezier(.16,1,.3,1) both;
+}
+.learn-hero.is-animating h1 .hero-line:nth-child(1) { animation-delay: .15s; }
+.learn-hero.is-animating p {
+  animation: learnFadeUp .75s ease .48s both;
+}
+.learn-reveal.is-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.learn-reveal.is-visible {
+  animation: learnFadeUp .8s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes learnFadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes learnTextReveal {
+  from { opacity: 0; transform: translateY(110%); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learn-hero.is-animating .eyebrow,
+  .learn-hero.is-animating h1 .hero-line,
+  .learn-hero.is-animating p,
+  .learn-reveal.is-visible {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .learn-reveal.is-pending { opacity: 1; transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -125,20 +175,20 @@ header .nav-links .nav-appointment{padding:12px 18px}
 </div></nav></div></header>
 
 <main id="top">
-<section class="hero"><div class="container">
+<section class="hero learn-hero"><div class="container">
 <div class="eyebrow">Women Nutriva · Learn &amp; Understand</div>
-<h1>Understanding PCOD and PMOS</h1>
+<h1><span class="hero-line">Understanding PCOD</span><span class="hero-line">and PMOS</span></h1>
 <p>Learn what PCOD and PMOS mean, how they differ, and how they can affect health beyond body size.</p>
 </div></section>
 
-<section class="content-section anatomy-section" aria-label="Female reproductive system illustration"><div class="container">
+<section class="content-section anatomy-section learn-reveal" aria-label="Female reproductive system illustration"><div class="container">
 <figure class="learn-figure">
 <img src="img1.webp" alt="Photograph of hands holding a pink model of the female reproductive system">
 <figcaption>The female reproductive system includes the uterus, fallopian tubes and ovaries, which play important roles in reproductive and hormonal health.</figcaption>
 </figure>
 </div></section>
 
-<section class="content-section" id="pcod"><div class="container">
+<section class="content-section learn-reveal" id="pcod"><div class="container">
 <div class="eyebrow">01 · Understanding PCOD</div>
 <h2>What is PCOD?</h2>
 <p><strong>PCOD stands for Polycystic Ovarian Disease.</strong></p>
@@ -158,7 +208,7 @@ header .nav-links .nav-appointment{padding:12px 18px}
 </ul>
 </div></section>
 
-<section class="content-section" id="pmos"><div class="container">
+<section class="content-section learn-reveal" id="pmos"><div class="container">
 <div class="eyebrow">02 · Understanding PMOS</div>
 <h2>What is PMOS?</h2>
 <p><strong>PMOS stands for Polyendocrine Metabolic Ovarian Syndrome.</strong></p>
@@ -177,7 +227,7 @@ header .nav-links .nav-appointment{padding:12px 18px}
 </ul>
 </div></section>
 
-<section class="content-section" id="difference"><div class="container">
+<section class="content-section learn-reveal" id="difference"><div class="container">
 <div class="eyebrow">03 · Know the difference</div>
 <h2>Difference Between PCOD and PMOS</h2>
 <div class="grid">
@@ -191,7 +241,7 @@ header .nav-links .nav-appointment{padding:12px 18px}
 </div>
 </div></section>
 
-<section class="content-section"><div class="container">
+<section class="content-section learn-reveal"><div class="container">
 <div class="remember-panel">
 <div class="remember-label">REMEMBER</div>
 <h2>PCOD and PMOS can affect people of ANY body size.</h2>
@@ -212,6 +262,33 @@ const navLinks=document.getElementById("navLinks");
 menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("active");menuBtn.setAttribute("aria-expanded",open);menuBtn.textContent=open?"✕":"☰";});
 document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("active");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰";}));
 document.getElementById("year").textContent=new Date().getFullYear();
+
+// Hero typography reveal and gentle section reveals
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".learn-hero");
+  requestAnimationFrame(() => hero?.classList.add("is-animating"));
+
+  const revealItems = document.querySelectorAll(".learn-reveal");
+  if (!("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealItems.forEach(item => item.classList.add("is-visible"));
+    return;
+  }
+
+  revealItems.forEach(item => item.classList.add("is-pending"));
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove("is-pending");
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+  revealItems.forEach(item => observer.observe(item));
+});
+
 </script>
 </body>
 </html>
